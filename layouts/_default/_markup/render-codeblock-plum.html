@@ -1,5 +1,5 @@
 {{- $code := .Inner | htmlEscape | safeHTML -}}
-{{- with index (hugo.Data.plum_highlights | default dict) (sha256 .Inner) -}}
+{{- with index (site.Data.plum_highlights | default dict) (sha256 .Inner) -}}
   {{- $code = . | safeHTML -}}
 {{- end -}}
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;tab-size:4"><code class="language-plum" data-lang="plum">{{ $code }}</code></pre></div>
