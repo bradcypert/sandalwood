@@ -11,6 +11,20 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.prose pre.mermaid {
+  background-color: #f8fafc;
+  color: #1f2937;
+}
+
+.dark .prose pre.mermaid {
+  background-color: #111827;
+  color: #f3f4f6;
+}
+
+.prose pre.mermaid > svg {
+  margin-inline: auto;
+}
+
 .gradient-barrier {
   background: #1f2937;
   padding: 4px 8px;

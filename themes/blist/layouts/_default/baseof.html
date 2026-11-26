@@ -7,5 +7,40 @@
     {{- block "main" . }}{{- end }}
     </main>
     {{- partial "footer.html" . -}}
+    {{ if .Store.Get "hasMermaid" }}
+      <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12.3.0/dist/mermaid.esm.min.mjs';
+
+        const root = document.documentElement;
+        const diagrams = Array.from(document.querySelectorAll('pre.mermaid'), element => ({
+          element,
+          source: element.textContent.trim(),
+        }));
+        let renderedTheme;
+        let renderQueue = Promise.resolve();
+
+        function syncDiagrams() {
+          renderQueue = renderQueue.then(async () => {
+            const theme = root.classList.contains('dark') ? 'dark' : 'neutral';
+            if (theme === renderedTheme) return;
+
+            mermaid.initialize({ startOnLoad: false, theme, htmlLabels: false });
+            for (const [index, { element, source }] of diagrams.entries()) {
+              try {
+                const { svg, bindFunctions } = await mermaid.render(`mermaid-${theme}-${index}`, source);
+                element.innerHTML = svg;
+                bindFunctions?.(element);
+              } catch (error) {
+                console.error('Unable to render Mermaid diagram.', error);
+              }
+            }
+            renderedTheme = theme;
+          });
+        }
+
+        new MutationObserver(syncDiagrams).observe(root, { attributeFilter: ['class'] });
+        syncDiagrams();
+      </script>
+    {{ end }}
   </body>
 </html>
