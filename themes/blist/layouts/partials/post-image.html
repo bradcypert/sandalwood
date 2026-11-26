@@ -1,0 +1,6 @@
+{{- $cover := false -}}
+{{- with .Params.images -}}
+  {{- $path := index . 0 -}}
+  {{- $cover = or ($.Resources.Get $path) (resources.Get $path) -}}
+{{- end -}}
+{{- return $cover -}}

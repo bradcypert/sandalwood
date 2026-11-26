@@ -1,0 +1,27 @@
+{{- $paginator := .Paginate .Pages.ByDate.Reverse 6 -}}
+{{- $posts := $paginator.Pages -}}
+<header class="post-cover-hero">
+  <div class="archive-heading">
+    <h1 class="post-cover-title">{{ .Title }}</h1>
+    {{ with .Description }}
+      <p class="post-cover-deck">{{ . }}</p>
+    {{ end }}
+  </div>
+</header>
+
+<div class="blog-archive">
+  {{ if and (eq .Kind "section") (eq $paginator.PageNumber 1) $posts }}
+    {{ partial "archive-entry.html" (dict "post" (index $posts 0) "lead" true) }}
+    {{ $posts = after 1 $posts }}
+  {{ end }}
+
+  {{ with $posts }}
+    <div class="archive-list">
+      {{ range . }}
+        {{ partial "archive-entry.html" (dict "post" .) }}
+      {{ end }}
+    </div>
+  {{ end }}
+</div>
+
+{{ partial "pagination.html" . }}

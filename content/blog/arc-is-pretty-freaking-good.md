@@ -198,7 +198,7 @@ Where does the compiler insert those operations? How does it know when a value i
 
 I'm glad you asked. Let's dig into it :)
 
-## Step 1: Understanding Which Values Need Management
+### Step 1: Understanding Which Values Need Management
 
 It's important to realize that not every value requires reference counting. An integer stored directly into a register doesn't necessarily need any heap allocation or ownership bookkeeping. Neither does a boolean or another trivially copied value.
 
@@ -210,7 +210,7 @@ This is one of the reasons that ARC works particularly well when it's integrated
 
 The compiler already knows the types of our expressions. It knows when we're creating values, passing them into functions, returning them, and storing them inside of other objects. This gives us a tremendous amount of data to work with.
 
-## Step 2: Tracking Ownership Through the Program
+### Step 2: Tracking Ownership Through the Program
 
 Next, the compiler needs to understand how ownership flows through our code.
 
@@ -249,7 +249,7 @@ Notice that we're releasing the person before the final print statement. Why are
 
 This brings us to one of the most important compiler concepts for ARC: __last-use analysis__.
 
-## Step 3: Finding the Last Use of a Value
+### Step 3: Finding the Last Use of a Value
 
 In a traditional scope-based mental model, we might expect a value to be destroyed when execution reaches the end of the block where it was declared. But that's not necessarily the earliest point at which its memory can safely be reclaimed.
 
@@ -321,7 +321,7 @@ That means we're willing to pay some runtime cost in exchange for a different pr
 
 For another interesting example of ownership analysis in a real compiler, take a look at [Swift's Ownership SSA documentation](https://github.com/swiftlang/swift/blob/main/docs/SIL/Ownership.md). Swift represents ownership explicitly in its intermediate representation and verifies that owned values are consumed correctly along control-flow paths.
 
-## Step 4: Handling Function Calls and Return Values
+### Step 4: Handling Function Calls and Return Values
 
 Functions introduce another interesting problem.
 
@@ -357,7 +357,7 @@ A well-designed ownership model can define whether parameters and return values 
 
 The compiler can then eliminate much of the bookkeeping that a naive implementation would generate.
 
-## Step 5: Optimizing Away Reference-Count Operations
+### Step 5: Optimizing Away Reference-Count Operations
 
 At this point, our compiler can produce correct code with automatic reference counting. But, as I'm sure we're all aware, correct doesn't necessarily mean efficient!
 

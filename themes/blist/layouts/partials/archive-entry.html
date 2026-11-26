@@ -1,0 +1,34 @@
+{{- $lead := .lead -}}
+{{- with .post -}}
+  {{- $titleID := printf "archive-title-%s" (md5 .RelPermalink) -}}
+  <article class="archive-entry{{ if $lead }} archive-entry-lead{{ end }}">
+    <a class="archive-entry-link" href="{{ .RelPermalink }}" aria-labelledby="{{ $titleID }}">
+      <div class="archive-entry-copy">
+        <div class="archive-entry-meta">
+          {{ if $lead }}<span class="archive-latest">Latest post</span>{{ end }}
+          {{ if not (or site.Params.hideMeta .Params.hideMeta .Date.IsZero) }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" (dict "date" .Date "language" .Language "format" "long") | strings.TrimSpace }}</time>
+          {{ end }}
+          {{ range first 1 (.GetTerms "tags") }}
+            <span>{{ .LinkTitle | humanize }}</span>
+          {{ end }}
+        </div>
+        <h2 class="archive-entry-title" id="{{ $titleID }}">{{ .Title }}</h2>
+        {{ with .Description }}<p class="archive-entry-description">{{ . }}</p>{{ end }}
+      </div>
+      {{ with partial "post-image.html" . }}
+        {{ $image := .Resize (cond $lead "720x webp q82" "400x webp") }}
+        <div class="archive-entry-art">
+          <img src="{{ $image.RelPermalink }}" alt="" width="{{ $image.Width }}" height="{{ $image.Height }}" decoding="async"{{ if $lead }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} />
+        </div>
+      {{ end }}
+    </a>
+    {{ if and .IsTranslated (not (or site.Params.hideOtherLanguages .Params.hideOtherLanguages)) }}
+      <div class="archive-entry-translations">
+        {{ $translations := sort .Translations "Site.Language.Weight" }}
+        {{ $links := apply $translations "partial" "translation_link.html" "." }}
+        {{ i18n "translationsLabel" }}{{ delimit $links (i18n "translationsSeparator") | safeHTML }}
+      </div>
+    {{ end }}
+  </article>
+{{- end -}}

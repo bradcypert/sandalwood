@@ -283,7 +283,7 @@ input:focus-visible {
   margin-inline: auto;
 }
 
-/* Collapsed AI-usage disclosure on posts (see layouts/partials/ai-assisted.html) */
+/* Collapsed AI-usage disclosure on posts */
 .ai-assisted {
   margin: 2.5em 0 0;
   padding: 0.65rem 0.85rem;

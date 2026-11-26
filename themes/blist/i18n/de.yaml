@@ -59,6 +59,8 @@
   translation: '<a href="https://gohugo.io">Hugo v{{ .Site.Hugo.Version }}</a> angetrieben &nbsp;&bull;&nbsp; Theme <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> angepasst von <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>'
 
 # Navigation
+- id: onThisPage
+  translation: "Auf dieser Seite"
 - id: toggleNavigation
   translation: "Navigation"
 - id: languageSwitcherLabel

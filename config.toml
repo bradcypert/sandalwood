@@ -28,7 +28,7 @@ enableGitInfo = true
   enableSearch = true
 
   # Custom copyright - optional
-  # Copyright year is rendered from the current date in layouts/partials/footer.html
+  # The footer uses the current year by default.
   favicon = "/favicon.svg"
 
   # The page bundle that is shown on the front page
@@ -44,7 +44,7 @@ enableGitInfo = true
 
   introTitle = "Hey! I'm Brad Cypert."
   introSubtitle = "I write systems code in public — Zig, Gleam, and whatever I'm learning this month."
-  introBio = "Who am I?<br>I'm a programming language enthusiast. Sometimes I <a class=\"text-pink-900 dark:text-pink-200\" href=\"/blog\">write</a>. Sometimes I post content on <a class=\"text-pink-900 dark:text-pink-200\" href=\"https://www.youtube.com/@CodeWithCypert\">my YouTube channel, CodeWithCypert</a>."
+  introBio = "Who am I?<br>I'm a programming language enthusiast. Sometimes I <a href=\"/blog\">write</a>. Sometimes I post content on <a href=\"https://www.youtube.com/@CodeWithCypert\">my YouTube channel, CodeWithCypert</a>."
   introPhoto = "/brad-w-luna.jpg"
 
   author = "Brad Cypert"
@@ -92,6 +92,9 @@ DefaultContentLanguageInSubdir = true
 
 # syntax highlight settings
 [markup]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
   [markup.highlight]
     style = "dracula"
   [markup.goldmark.renderer]

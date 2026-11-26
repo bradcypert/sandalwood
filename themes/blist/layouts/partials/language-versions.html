@@ -1,0 +1,11 @@
+{{ with .Params.versions }}
+  <aside class="lang-versions text-sm p-4 mt-2 mb-2 rounded">
+    This project uses these versions of languages, frameworks, and libraries.
+    <ul>
+      {{ range $language, $version := . }}
+        <li>{{- partial "language-logo.html" $language -}}{{ $language }}: {{ $version }}</li>
+      {{ end }}
+    </ul>
+    This tutorial may work with newer versions and possibly older versions, but has only been tested on the versions mentioned above.
+  </aside>
+{{ end }}

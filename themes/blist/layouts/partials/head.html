@@ -3,11 +3,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <link rel="icon" href="{{ if (isset site.Params "favicon") }}{{ site.Params.favicon }}{{ else }}/favicon.ico{{ end }}">
-
-  {{ template "_internal/opengraph.html" . }}
+  <link rel="canonical" href="{{ .Permalink }}" />
 
   <title>
-  {{ if not .IsHome }}{{ .Title }} - {{ end }}{{ site.Title }}
+  {{- if .IsHome -}}
+    {{ site.Title }}{{ with site.Params.description }} · {{ . }}{{ end }}
+  {{- else if .Title -}}
+    {{ .Title }} - {{ site.Title }}
+  {{- else -}}
+    {{ site.Title }}
+  {{- end -}}
   </title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{if .IsPage}}{{ .Summary }}{{ else }}{{ with site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end -}}" />
   {{- if .Keywords }}
@@ -28,7 +33,7 @@
   {{- $styles := $styles| minify | fingerprint | resources.PostProcess -}}
   <link
     rel="stylesheet"
-    href="{{ $styles.Permalink }}"
+    href="{{ $styles.RelPermalink }}"
     integrity="{{ $styles.Data.Integrity }}"
   />
   {{ end -}}

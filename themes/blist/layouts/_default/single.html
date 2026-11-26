@@ -65,6 +65,7 @@
     {{ partial "language-versions.html" . }}
 
     {{ .Content | safeHTML }}
+    {{ partial "ai-assisted.html" . }}
   </article>
   {{ end }}
 

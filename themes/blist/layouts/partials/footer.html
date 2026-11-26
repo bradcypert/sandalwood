@@ -3,7 +3,7 @@
     {{ if (isset site.Params "copyright") }}
     {{ site.Params.copyright | safeHTML }}
     {{ else }}
-    {{ dateFormat "2006" now }} © {{ site.Title }}
+    Copyright © {{ dateFormat "2006" now }} - {{ or site.Params.author site.Title }} · All rights reserved
     {{ end }}
   </span>
   <button type="button" class="site-icon-button" aria-label="Back to top" onclick="window.scrollTo({top: 0})">
