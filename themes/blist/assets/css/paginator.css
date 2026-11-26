@@ -1,15 +1,36 @@
 .pagination {
-  @apply inline-flex border rounded px-1 dark:border-gray-600;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
-.page-item {
-  @apply mx-0.5 my-1 cursor-pointer rounded hover:bg-gray-800 hover:text-white dark:hover:bg-gray-500 dark:hover:text-white;
+
+.page-link {
+  display: grid;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  place-items: center;
+  padding-inline: 0.55rem;
+  border: 1px solid var(--site-rule);
+  border-radius: 0.375rem;
 }
-a.page-link {
-  @apply px-3 py-1 block;
+
+a.page-link:hover {
+  border-color: var(--site-control-border);
+  background: var(--site-tint);
 }
-.page-item.active {
-  @apply bg-gray-800 text-white dark:bg-gray-300 dark:text-gray-900;
+
+.page-link[aria-current='page'] {
+  border-color: var(--site-action-surface);
+  background: var(--site-action-surface);
+  color: var(--site-action-ink);
 }
-.page-item.disabled {
-  @apply text-gray-400 hover:bg-transparent hover:text-gray-400 cursor-not-allowed;
+
+.page-item.disabled .page-link {
+  border-color: transparent;
+  color: var(--site-muted);
 }

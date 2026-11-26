@@ -1,4 +1,7 @@
 {{ define "main" }}
+  {{ if or (and (eq .Kind "section") (eq .Section "blog")) (eq .Kind "term") }}
+    {{- partial "blog-archive.html" . -}}
+  {{ else }}
 
   <h1 class="container px-6 pt-6 mx-auto text-3xl font-bold">{{ .Title }}</h1>
 
@@ -8,10 +11,9 @@
       <div class="flex flex-wrap gap-3">
         {{ $paginator := .Paginate .Data.Terms.Alphabetical 50 }}
         {{ range $paginator.Pages }}
-          <a href="{{ .Permalink }}" 
-             class="inline-flex items-center px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+          <a href="{{ .Permalink }}" class="term-link">
             <span class="font-medium">{{ .Title }}</span>
-            <span class="ml-2 px-2 py-0.5 text-xs rounded-full bg-gray-200 dark:bg-gray-600">
+            <span class="term-count">
               {{ .Count }}
             </span>
           </a>
@@ -29,6 +31,7 @@
   {{ end }}
 
   {{- partial "pagination.html" . -}}
-  
+  {{ end }}
+
   {{- partial "social.html" . -}}
 {{ end }}

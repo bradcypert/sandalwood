@@ -1,18 +1,18 @@
-<footer class="container p-6 mx-auto flex justify-between items-center">
-  <span class="text-sm font-light">
+<footer class="site-footer flex justify-between items-center">
+  <span>
     {{ if (isset site.Params "copyright") }}
     {{ site.Params.copyright | safeHTML }}
     {{ else }}
     {{ dateFormat "2006" now }} © {{ site.Title }}
     {{ end }}
   </span>
-  <span onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="p-1 cursor-pointer">
-    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" stroke-width="1.5"
+  <button type="button" class="site-icon-button" aria-label="Back to top" onclick="window.scrollTo({top: 0})">
+    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
       stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <path stroke="none" d="M0 0h24v24H0z" fill="none" />
       <path d="M18 15l-6 -6l-6 6h12" />
     </svg>
-  </span>
+  </button>
 </footer>
 
 {{ if site.Params.enableSearch }}
@@ -38,42 +38,28 @@
 
 {{ if site.Params.darkModeToggle }}
 <script>
-  // On page load or when changing themes
   const darkmode = document.querySelector('.toggle-dark-mode');
-  function toggleDarkMode() {
-    if (document.documentElement.classList.contains('dark')) {
-      document.documentElement.classList.remove('dark')
-      localStorage.setItem('darkmode', 'light')
-    } else {
-      document.documentElement.classList.add('dark')
-      localStorage.setItem('darkmode', 'dark')
-    }
-  }
-  if (darkmode) {
-    darkmode.addEventListener('click', toggleDarkMode);
-  }
-
   const darkStorage = localStorage.getItem('darkmode');
-  const isBrowserDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-  if (!darkStorage && isBrowserDark) {
-    document.documentElement.classList.add('dark');
+  function setDarkMode(dark) {
+    document.documentElement.classList.toggle('dark', dark);
+    darkmode.setAttribute('aria-pressed', String(dark));
   }
-
-  if (darkStorage && darkStorage === 'dark') {
-    toggleDarkMode();
-  }
+  setDarkMode(darkStorage ? darkStorage === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
+  darkmode.addEventListener('click', () => {
+    const dark = !document.documentElement.classList.contains('dark');
+    setDarkMode(dark);
+    localStorage.setItem('darkmode', dark ? 'dark' : 'light');
+  });
 </script>
 {{ end }}
 
 <script>
   const mobileMenuButton = document.querySelector('.mobile-menu-button')
   const mobileMenu = document.querySelector('.mobile-menu')
-  function toggleMenu() {
-    mobileMenu.classList.toggle('hidden');
-    mobileMenu.classList.toggle('flex');
+  function setMobileMenu(open) {
+    mobileMenu.classList.toggle('hidden', !open);
+    mobileMenu.classList.toggle('flex', open);
+    mobileMenuButton.setAttribute('aria-expanded', String(open));
   }
-  if(mobileMenu && mobileMenuButton){
-    mobileMenuButton.addEventListener('click', toggleMenu)
-  }
+  mobileMenuButton.addEventListener('click', () => setMobileMenu(mobileMenu.classList.contains('hidden')));
 </script>

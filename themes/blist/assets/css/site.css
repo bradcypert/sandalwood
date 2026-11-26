@@ -1,98 +1,286 @@
-/* Custom Styles */
+:root {
+  color-scheme: light;
+  --site-surface: #fff8fa;
+  --site-ink: #312033;
+  --site-muted: #6d5367;
+  --site-rule: #e6d2df;
+  --site-control-border: #9b728f;
+  --site-tint: #f6eaf1;
+  --site-accent: #79345f;
+  --site-action-surface: #6b325c;
+  --site-action-ink: #fff8fa;
+  --site-hero: #51304e;
+  --site-hero-ink: #fff4f8;
+  --site-hero-muted: #f3d9e9;
+  --site-hero-accent: #f3bfdc;
+  --site-diagram: #f7edf3;
+  --site-inset: clamp(1.25rem, 5.5vw, 4.25rem);
+  --site-sans: 'DM Sans', system-ui, sans-serif;
+  --site-display: 'Bricolage Grotesque', var(--site-sans);
+  --site-serif: 'Source Serif 4', charter, Georgia, serif;
+}
+
+html.dark {
+  color-scheme: dark;
+  --site-surface: #251d27;
+  --site-ink: #f9ecf2;
+  --site-muted: #d6bcce;
+  --site-rule: #593e54;
+  --site-control-border: #a6809e;
+  --site-tint: #342637;
+  --site-accent: #f0b4da;
+  --site-action-surface: #f0b4da;
+  --site-action-ink: #312033;
+  --site-hero: #43233e;
+  --site-diagram: #1d1720;
+}
+
 body {
-  font-family: charter, Georgia, Cambria, 'Times New Roman', Times, serif;
+  background: var(--site-surface);
+  color: var(--site-ink);
+  font: 400 1rem/1.55 var(--site-sans);
+  font-kerning: normal;
+  font-optical-sizing: auto;
 }
 
-/* Prose typography - Medium-inspired */
-.prose {
-  font-family: charter, Georgia, Cambria, 'Times New Roman', Times, serif;
-  font-weight: 400;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 3px;
 }
 
-.prose pre.mermaid {
-  background-color: #f8fafc;
-  color: #1f2937;
+.site-header {
+  min-height: 4rem;
+  align-items: center;
+  padding: 0.65rem var(--site-inset);
+  border-bottom: 1px solid var(--site-rule);
 }
 
+.site-brand {
+  font: 700 1.35rem/1.15 var(--site-display);
+  letter-spacing: -0.035em;
+}
+
+.site-header .mobile-menu,
+.site-header .language-dropdown {
+  background: var(--site-surface);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.site-header a[aria-current] {
+  color: var(--site-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.site-header a:hover,
+.post-cover-topic:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-icon-button {
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+}
+
+.site-icon-button:hover,
+.term-link:hover {
+  background: var(--site-tint);
+  color: var(--site-accent);
+}
+
+.site-intro,
+.site-social {
+  background: var(--site-tint);
+}
+
+.site-intro a,
+.archive-entry-translations a {
+  color: var(--site-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.site-intro h1,
+.home-latest h2 {
+  font-family: var(--site-display);
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+
+.home-latest {
+  border-block: 1px solid var(--site-rule);
+}
+
+.site-action {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  border-radius: 0.375rem;
+  background: var(--site-action-surface);
+  color: var(--site-action-ink);
+  font-weight: 700;
+}
+
+.site-action:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.site-social {
+  border-block: 1px solid var(--site-rule);
+}
+
+.site-social-description,
+.site-footer {
+  color: var(--site-muted);
+}
+
+.site-social-link {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: 50%;
+  color: var(--site-accent);
+}
+
+.site-social-link:hover {
+  background: var(--site-surface);
+}
+
+.site-footer {
+  gap: 1rem;
+  padding: 1.125rem var(--site-inset);
+  font-size: 0.875rem;
+}
+
+.term-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--site-control-border);
+  border-radius: 0.375rem;
+}
+
+.term-count {
+  color: var(--site-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.search-ui {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: auto;
+  background: var(--site-surface);
+}
+
+.search-inner {
+  width: min(45rem, calc(100% - 2 * var(--site-inset)));
+  margin: clamp(1.5rem, 6vw, 4rem) auto 2rem;
+}
+
+.search-inner input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--site-control-border);
+  border-radius: 0.375rem;
+  background: var(--site-tint);
+  color: var(--site-ink);
+}
+
+.search-inner input::placeholder {
+  color: var(--site-muted);
+  opacity: 1;
+}
+
+.search-list a {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.8rem 0;
+  border-block-end: 1px solid var(--site-rule);
+}
+
+.search-result-title {
+  color: var(--site-accent);
+  font: 700 1.375rem/1.2 var(--site-display);
+}
+
+.search-list a:hover .search-result-title {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.search-result-date,
+.search-result-summary {
+  color: var(--site-muted);
+}
+
+.search-result-date {
+  font-size: 0.875rem;
+}
+
+.search-result-summary {
+  font: 400 1rem/1.6 var(--site-serif);
+}
+
+.prose,
+.dark .prose {
+  color: var(--site-ink);
+  font-family: var(--site-serif);
+}
+
+.prose a,
+.dark .prose a {
+  color: var(--site-accent);
+  text-underline-offset: 0.16em;
+}
+
+.prose .lang-versions {
+  border: 1px solid var(--site-control-border);
+  background: var(--site-tint);
+}
+
+.prose .lang-versions li::before {
+  content: none;
+}
+
+.prose .lang-versions img {
+  margin: 0.25em 0;
+}
+
+.prose :not(pre) > code,
+.dark .prose :not(pre) > code {
+  background: var(--site-tint);
+  color: var(--site-ink);
+  overflow-wrap: anywhere;
+}
+
+.prose pre,
+.dark .prose pre {
+  background: #282a36;
+  color: #f8f8f2;
+}
+
+.prose pre code,
+.dark .prose pre code {
+  background: transparent;
+  color: inherit;
+}
+
+.prose pre.mermaid,
 .dark .prose pre.mermaid {
-  background-color: #111827;
-  color: #f3f4f6;
+  background: var(--site-diagram);
+  color: var(--site-ink);
 }
 
 .prose pre.mermaid > svg {
   margin-inline: auto;
-}
-
-.gradient-barrier {
-  background: #1f2937;
-  padding: 4px 8px;
-  border-radius: 8px;
-  transition: background 0.25s ease-in;
-}
-
-.gradient-barrier:hover {
-  background: transparent;
-}
-
-.image-hover img {
-  opacity: 1;
-  display: block;
-  transition: .5s ease;
-  backface-visibility: hidden;
-}
-
-.image-hover .hover-text {
-  transition: .5s ease;
-  opacity: 0;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  -ms-transform: translate(-50%, -50%);
-  text-align: center;
-}
-
-.image-hover:hover img {
-  opacity: 0.3;
-}
-
-.image-hover:hover .hover-text {
-  opacity: 1;
-}
-
-.gradient-text {
-  /* Fallback: Set a background color. */
-  background-color: #F46B73;
-  
-  /* Create the gradient. */
-   background-image: linear-gradient(
-        45deg,
-        #F87171 16.666%, 
-        #34D399 16.666%, 
-        #FBBF24 33.333%, 
-        #60A5FA 33.333%, 
-        #818CF8 50%, 
-        #F472B6 50%, 
-        #F87171 66.666%, 
-        #34D399 66.666%, 
-        #FBBF24 83.333%, 
-        #60A5FA 83.333%);
-  
-  /* Set the background size and repeat properties. */
-  background-size: 100%;
-  background-repeat: repeat;
-
-  /* Use the text as a mask for the background. */
-  /* This will show the gradient as a text color rather than element bg. */
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent; 
-  
-  /* Animate the text when loading the element. */
-    /* This animates it on page load and when hovering out. */
-    animation: rainbow-text-simple-animation-rev 0.25s ease forwards;
-
 }
 
 /* Collapsed AI-usage disclosure on posts (see layouts/partials/ai-assisted.html) */
@@ -192,35 +380,8 @@ body {
   content: none !important;
 }
 
-.gradient-barrier:hover .gradient-text{
-    animation: rainbow-text-simple-animation 0.25s ease-in forwards;
-}
-
-
-/* Move the background and make it smaller. */
-/* Animation shown when entering the page and after the hover animation. */
-@keyframes rainbow-text-simple-animation-rev {
-    0% {
-        background-size: 650%;
-    }
-    40% {
-        background-size: 650%;
-    }
-    100% {
-        background-size: 100%;
-    }
-}
-
-/* Move the background and make it larger. */
-/* Animation shown when hovering over the text. */
-@keyframes rainbow-text-simple-animation {
-    0% {
-        background-size: 100%;
-    }
-    80% {
-        background-size: 650%;
-    }
-    100% {
-        background-size: 650%;
-    }
+@media (max-width: 47.99rem) {
+  .site-header .mobile-menu {
+    border-block-end: 1px solid var(--site-rule);
+  }
 }

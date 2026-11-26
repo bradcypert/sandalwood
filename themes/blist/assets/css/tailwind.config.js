@@ -6,6 +6,7 @@ module.exports = {
     content: [
       themeDir + "layouts/**/*.html",
       themeDir + "content/**/*.html",
+      themeDir + "assets/js/search.js",
       "layouts/**/*.html",
       "config.toml",
       "content/**/*.html",

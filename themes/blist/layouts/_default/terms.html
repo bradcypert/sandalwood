@@ -5,10 +5,9 @@
   <div class="container p-6 mx-auto">
     <div class="flex flex-wrap gap-3">
       {{ range .Data.Terms.ByCount }}
-        <a href="{{ .Page.Permalink }}" 
-           class="inline-flex items-center px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+        <a href="{{ .Page.Permalink }}" class="term-link">
           <span class="font-medium">{{ .Page.Title }}</span>
-          <span class="ml-2 px-2 py-0.5 text-xs rounded-full bg-gray-200 dark:bg-gray-600">
+          <span class="term-count">
             {{ .Count }}
           </span>
         </a>

@@ -4,6 +4,8 @@
 @tailwind components;
 /* Site Specific */
 @import "./site.css";
+@import "./post-cover.css";
+@import "./blog-archive.css";
 /* Paginator */
 @import "./paginator.css";
 /* Tailwind's utility classes - generated based on config file */

@@ -19,9 +19,14 @@ document.querySelector('.close-search').addEventListener('click', closeSearch);
 
 function closeSearch() {
   document.querySelector('.search-ui').classList.add("hidden");
-  document.activeElement.blur(); // remove focus from search box 
   searchVisible = false; // search not visible
   searchResultsHeading.classList.add('hidden');
+  const searchButton = document.querySelector('.open-search');
+  if (searchButton.getClientRects().length) {
+    searchButton.focus();
+  } else {
+    mobileMenuButton.focus();
+  }
 }
 
 function openSearch() {
@@ -32,8 +37,7 @@ function openSearch() {
     firstRun = false; // let's never do this again
   }
   
-  //Close the mobile menu when search is click.
-  mobileMenu.classList.toggle('hidden');
+  setMobileMenu(false);
 
   // Toggle visibility of search box
   if (!searchVisible) {
@@ -50,13 +54,8 @@ document.addEventListener('keydown', function (event) {
   }
 
   // Allow ESC (27) to close search box
-  if (event.keyCode == 27) {
-    if (searchVisible) {
-      document.querySelector('.search-ui').classList.add("hidden");
-      document.activeElement.blur();
-      searchVisible = false;
-      searchResultsHeading.classList.add('hidden');
-    }
+  if (event.key === 'Escape' && searchVisible) {
+    closeSearch();
   }
 
   // DOWN (40) arrow
@@ -129,6 +128,7 @@ function loadSearch() {
       ]
     };
     fuse = new Fuse(data, options); // build the index from the json file
+    if (maininput.value) executeSearch(maininput.value);
   });
 }
 
@@ -139,6 +139,7 @@ function loadSearch() {
 // in the search box
 //
 function executeSearch(term) {
+  if (!fuse) return;
   let results = fuse.search(term); // the actual query being run using fuse.js
   let searchitems = ''; // our results bucket
 
@@ -157,11 +158,11 @@ function executeSearch(term) {
     }
 
     for (let item in results.slice(0, 5)) { // only show first 5 results
-      const title = '<div class="text-2xl mb-2 font-bold">' + results[item].item.title + '</div>';
-      const date = results[item].item.date ? '<div><em class="">' + new Date(results[item].item.date).toUTCString().substring(0, 16) + '</em></div>' : '';
-      const contents = '<div>' + results[item].item.contents + '</div>';
+      const title = '<div class="search-result-title">' + results[item].item.title + '</div>';
+      const date = results[item].item.date ? '<div class="search-result-date">' + new Date(results[item].item.date).toUTCString().substring(0, 16) + '</div>' : '';
+      const contents = '<div class="search-result-summary">' + results[item].item.contents + '</div>';
 
-      searchitems = searchitems + '<li><a class="block mb-2 px-4 py-2 rounded pb-2 border-b border-gray-200 dark:border-gray-600 focus:bg-gray-100 dark:focus:bg-gray-700 focus:outline-none" href="' + results[item].item.permalink + '" tabindex="0">' + title + date + contents + '</a></li>';
+      searchitems = searchitems + '<li><a href="' + results[item].item.permalink + '">' + title + date + contents + '</a></li>';
     }
     resultsAvailable = true;
   }

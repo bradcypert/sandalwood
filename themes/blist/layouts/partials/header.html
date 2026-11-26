@@ -1,20 +1,17 @@
-<header class="container flex justify-between md:justify-between gap-4 flex-wrap p-6 mx-auto relative">
-  <span class="gradient-barrier">
-    <a href="{{ site.Home.Permalink }}" class="font-extrabold text-2xl gradient-text">
-    {{ site.Title }}
-    </a>
-  </span>
-  <button class="mobile-menu-button md:hidden" aria-label="Menu">
+<header class="site-header flex justify-between gap-4 flex-wrap relative">
+  <a href="{{ site.Home.Permalink }}" class="site-brand">{{ or site.Params.author site.Title }}</a>
+  <button type="button" class="site-icon-button mobile-menu-button md:hidden" aria-label="Menu" aria-controls="site-menu" aria-expanded="false">
     <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
       <line x1="4" y1="8" x2="20" y2="8" />
       <line x1="4" y1="16" x2="20" y2="16" />
     </svg>
   </button>
-  <ul class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-6 bg-white dark:bg-gray-800">
+  <ul id="site-menu" class="mobile-menu absolute z-10 px-6 pb-6 md:p-0 top-full left-0 w-full md:w-auto md:relative hidden md:flex flex-col md:flex-row items-end md:items-center gap-4 lg:gap-6">
 
     {{ range site.Menus.main }}
-    <li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>
+    {{ $url := .URL | relLangURL }}
+    <li><a href="{{ $url }}"{{ if eq (strings.TrimRight "/" $.RelPermalink) (strings.TrimRight "/" $url) }} aria-current="page"{{ else if and (eq .URL "blog") (eq $.Section "blog") }} aria-current="location"{{ end }}>{{ .Name }}</a></li>
     {{ end }}
 
     {{ if hugo.IsMultilingual }}
@@ -39,7 +36,7 @@
         </svg>
       </span>
       <div
-        class="language-dropdown absolute top-full mt-2 left-0 flex-col gap-2 bg-gray-100 dark:bg-gray-900 dark:text-white z-10 hidden">
+        class="language-dropdown absolute top-full mt-2 left-0 flex-col gap-2 z-10 hidden">
         {{ range site.Languages }}
         {{ if not (eq .Lang site.Language.Lang) }}
         <a class="px-3 py-2 hover:bg-gray-200 dark:hover:bg-gray-700" href="/{{ .Lang }}" lang="{{ .Lang }}">{{ default .Lang .LanguageName }}</a>
@@ -69,21 +66,21 @@
 
     {{ if site.Params.enableSearch }}
     <li class="grid place-items-center">
-      <span class="open-search inline-block cursor-pointer" role="button" aria-label="Search" tabindex="0">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.5"
+      <button type="button" class="site-icon-button open-search" aria-label="Search">
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.5"
           stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
           <path stroke="none" d="M0 0h24v24H0z" fill="none" />
           <circle cx="10" cy="10" r="7" />
           <line x1="21" y1="21" x2="15" y2="15" />
         </svg>
-      </span>
+      </button>
     </li>
     {{ end }}
 
     {{ if site.Params.darkModeToggle }}
     <li class="grid place-items-center">
-      <span class="toggle-dark-mode inline-block cursor-pointer" role="button" aria-label="Toggle dark mode" tabindex="0">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
+      <button type="button" class="site-icon-button toggle-dark-mode" aria-label="Toggle color theme" aria-pressed="false">
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5"
           stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
           <path stroke="none" d="M0 0h24v24H0z" fill="none" />
           <circle cx="12" cy="12" r="3" />
@@ -96,7 +93,7 @@
           <line x1="5" y1="12" x2="5" y2="12.01" />
           <line x1="7" y1="7" x2="7" y2="7.01" />
         </svg>
-      </span>
+      </button>
     </li>
     {{ end }}
   </ul>

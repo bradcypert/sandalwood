@@ -8,9 +8,9 @@ type: blog
 images:
   - arc-reference-counting.png
 tags:
-  - arc
   - memory-management
-description: ""
+  - arc
+description: "How automatic reference counting works, what the compiler does, and why I chose it for Plum."
 outline:
   what: "What's the main goal I am trying to convey"
   why: "Why does anyone care?"
