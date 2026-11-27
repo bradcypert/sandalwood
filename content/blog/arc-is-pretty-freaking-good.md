@@ -7,6 +7,7 @@ author: "Brad Cypert"
 type: blog
 images:
   - arc-reference-counting.png
+image_alt: "Two lavender cords connect to a single plum-colored block, representing two references to one allocation."
 tags:
   - memory-management
   - arc

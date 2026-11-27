@@ -68,6 +68,19 @@
   {{ end -}}
 
   {{ template "_internal/opengraph.html" . }}
+  {{ $socialImageAlt := .Params.image_alt }}
+  {{ if and $socialImageAlt (eq (len (.Params.images | default (slice))) 1) }}
+    <meta property="og:image:alt" content="{{ $socialImageAlt }}" />
+    {{ with partial "post-image.html" . }}
+      {{ $width := try .Width }}
+      {{ $height := try .Height }}
+      {{ if and $width.Value $height.Value }}
+        <meta property="og:image:width" content="{{ $width.Value }}" />
+        <meta property="og:image:height" content="{{ $height.Value }}" />
+      {{ end }}
+    {{ end }}
+    <meta name="twitter:image:alt" content="{{ $socialImageAlt }}" />
+  {{ end }}
   {{ template "_internal/twitter_cards.html" . }}
 
   {{ if gt (len site.Languages) 1}}

@@ -11,7 +11,8 @@
       "dateModified": {{ .Lastmod }},
       "author": {
         "@type": "Person",
-        "name": {{ site.Params.author }}
+        "name": {{ site.Params.author }}{{ with site.GetPage "/page/about" }},
+        "url": {{ .Permalink }}{{ end }}
       },
       "mainEntityOfPage": { "@type": "WebPage", "url": {{ .Permalink }} },
       "publisher": {
@@ -22,7 +23,7 @@
           "url": {{ site.Params.logo | absURL }}
         }
       },
-      "description": {{ .Summary | plainify }},
+      "description": {{ or .Description (.Summary | plainify) }},
       "keywords": [{{ range $i, $e := .Params.tags }}{{ if $i }}, {{ end }}{{ $e }}{{ end }}]
     },
     {{ end }}
