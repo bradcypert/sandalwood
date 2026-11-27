@@ -48,4 +48,4 @@ This site is a Hugo blog with a few web components bolted on.
 
 A hodgepodge. The JavaScript community has too many tools. I'll try to make the link say which one you're getting.
 
-- [Quickly update NPM dependencies](/a-quick-script-to-update-all-of-your-npm-dependencies/) — A pipe I kept writing by hand. Don't commit the result without tests.
+- [Update npm dependencies](/a-quick-script-to-update-all-of-your-npm-dependencies/) — Read the lockfile diff and decide which upgrades you actually want.

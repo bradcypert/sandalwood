@@ -1,5 +1,5 @@
 ---
-title: "Python Length of a List"
+title: "How to Find the Length of a List in Python"
 date: 2020-02-17
 status: publish
 permalink: /python-length-of-a-list
@@ -14,26 +14,40 @@ category:
 tags:
   - Python
 post_format: []
-description: "Finding the length of a list in Python is easy via the len() function. Python's len() function also works on collections and all sequences!"
-versions:
-  python: 3.1
+description: "Use len() to count a Python list, and see what changes when your data comes from a generator you can only walk once."
 ---
 
-When writing Python, it’s fairly common to find yourself working with lists of data. Usually, you’ll also find yourself trying to figure out just how my items are in that list. Thankfully, in Python, finding the length of a list is fairly easy.
+If you've got a Python list and want to know how many items are in it, call `len()`.
 
 ```python
-my_list = [1,2,3,4,5]
-print("The length of this list is:", len(my_list))
+numbers = [1, 2, 3, 4, 5]
+print(len(numbers))  # 5
 ```
 
-The key takeaway here is [the `len` function](https://docs.python.org/3/library/functions.html#len) [that’s built into Python](https://docs.python.org/3/library/functions.html). No external library required! The `len` function takes in a sequence or a collection and returns the number of items contained within. This means that the length function has an [arity](https://en.wikipedia.org/wiki/Arity) of 1 and should only be passed one argument. The return value is always an number representing the count of items contained within the parameter that’s provided to the function.
+In CPython, the list already stores its size. `len()` reads that number, so a list with a million items takes the same amount of work to count as a list with five. [Python's `len()` docs](https://docs.python.org/3/library/functions.html#len) · [CPython's list implementation](https://github.com/python/cpython/blob/3.13/Objects/listobject.c)
 
-It’s worth mentioning that `len` works on **any** sequence or collection in
-Python. This means you can also use it on Strings, Dictionaries, and Sets too!
+## Counting a generator uses it up
+
+Say I'm adding a failed-build count to a little command-line tool like the one I built for Jenkins. I'll use a short list of statuses here. A generator can yield the failures as we walk through the statuses, and `sum(1 for _ in failures)` counts each one. [My Jenkins CLI write-up](/building-a-jenkins-cli-with-python/)
 
 ```python
-name = "Brad"
-print("My name is ", len(name), " characters long.")
+statuses = ["passed", "failed", "failed"]
+failures = (status for status in statuses if status == "failed")
+
+print(sum(1 for _ in failures))  # 2
+print(list(failures))            # []
 ```
 
-Hopefully now you’re able to successfully find the length of a list with Python! If you like to learn more about Python, [you can find my posts on the language here!](/tags/python)
+Calling `len(failures)` would raise a `TypeError` even before we started counting. The generator produces results as we ask for them. After `sum()` finishes, I can still use `statuses`, but that particular generator has given me everything it had. [Python's generator expression docs](https://docs.python.org/3/reference/expressions.html#generator-expressions)
+
+## What if I need the items afterwards?
+
+If my CLI is going to print the details too, I'd build the filtered list once. That gives me something I can count and loop over again.
+
+```python
+failures = [status for status in statuses if status == "failed"]
+print(len(failures))  # 2
+print(failures)      # ['failed', 'failed']
+```
+
+For a small report, I'd take the list. If I'm reading a stream of build results and the count is all I need, I'd count as I go and skip keeping a copy of every failure.

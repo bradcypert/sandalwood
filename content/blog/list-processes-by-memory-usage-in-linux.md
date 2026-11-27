@@ -15,23 +15,30 @@ tags:
   - linux
   - ps
   - terminal
-description: "Learn how to list processes by memory usage in Linux and learn what the commands are actually doing for you."
+description: "Sort Linux processes by resident memory with ps, then use PSS to tell how much of that memory is shared."
 ---
 
-I recently was running into an issue where a Systemd service was crashing due to an out of memory error. I was pretty sure that my project wasn’t taking up **too** much memory, but I wasn’t certain what was. Thankfully, with the use of some command-line wizardry, I was able to find out that Hyper (the terminal app) was using almost 3gb of memory!
+To see which Linux processes have the most memory resident in RAM, sort by `RSS`. Here's the command I'd start with on a system using procps.
 
 ```bash
-ps -e -o pid,vsz,comm= | sort -r -n -k 2
+ps -eo pid,rss,comm --sort=-rss | head -n 11
 ```
 
-We have two commands here, each with their own `man` page should you want to learn more. The first command is `ps` which displays information about all of your running processes.
+That gives me a header and up to ten processes. `-e` selects all processes, `-o` picks the columns, and the minus in `--sort=-rss` puts the largest values first. The `RSS` column is in KiB. [The `ps` manual](https://www.man7.org/linux/man-pages/man1/ps.1.html)
 
-The `-e` flag is actually identical to the `-A` flag, which tells the command to list all users processes, including those not controlling terminals.
+## What that 3 GB number actually meant
 
-The `-o` flag takes parameters (that’s the `pid,vsz,comm=`) and that controls how the output is formatted. In our case, that will format the output with a process id, virtual size in kilobytes, and the command.
+When I first wrote this, I had a systemd service crashing with an out-of-memory error. Hyper, the terminal app, showed up near the top of my list with about 3 GB. I called that memory usage in the original post. The column I'd sorted was `VSZ`, which measures virtual address space. That number includes mappings and reservations that may have little or nothing resident in RAM. `RSS` is a better starting point for the question I was asking. [The `ps` manual on output columns](https://www.man7.org/linux/man-pages/man1/ps.1.html#STANDARD_FORMAT_SPECIFIERS)
 
-We then pipe this into another command named `sort`. The `-r` reverses the sort
-order, so the highest value will be at the top in our case. `-n` indicates that
-we’d like to sort our fields numerically by arithmetic value and finally `-k`
-takes a parameter indicating the field to key your sort off of. In our case,
-it’s our virtual size in kilobytes, indicated by the “2”nd field in our output.
+## How much of that memory is shared?
+
+`RSS` counts a resident page in every process that maps it. If two processes share a 100 MiB mapping and all its pages are resident, that mapping adds 100 MiB to each process's RSS. PSS, or proportional set size, gives each process its share. In that example, the mapping contributes 50 MiB to each process's PSS. [The Linux kernel's memory accounting docs](https://docs.kernel.org/filesystems/proc.html)
+
+Once I've picked a process from the list, I can compare both numbers. Replace `1234` with its PID. You need permission to inspect that process.
+
+```bash
+pid=1234
+grep -E '^(Rss|Pss):' "/proc/$pid/smaps_rollup"
+```
+
+If I'm looking back at a service crash, I'd check the logs for the kill and the unit's memory limit too. The `ps` list is a snapshot of the processes running right now, and a service can hit its own `MemoryMax` limit even while the host still has RAM available. [systemd's resource controls](https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html#MemoryMax=)

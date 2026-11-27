@@ -1,5 +1,5 @@
 ---
-title: "What is Laravel's Homestead?"
+title: "What Is Laravel Homestead? A Guide to an Old Homestead.yaml"
 date: 2020-02-29
 status: publish
 permalink: /what-is-laravels-homestead
@@ -14,36 +14,36 @@ tags:
   - homestead
   - laravel
   - PHP
-description: "Laravel's homestead is a development environment to aid in building Laravel applications in PHP."
-versions:
-  php: 7.2
-  laravel: 6.0
+description: "Found Homestead.yaml in a Laravel project? See how its folder mappings, sites, and databases fit together and what to check first."
 ---
 
-[Laravel](https://laravel.com/) is, as far as PHP frameworks go, extremely popular. In their guide, the Laravel community recommends you use Homestead as your local development environment. But what is Laravel’s homestead and why use it?
+Laravel Homestead gave my PHP projects a predictable place to run. Vagrant starts and provisions a virtual machine, and Homestead supplies the environment inside it, including PHP, Nginx, and a database. I could edit files on my machine and run the app in the VM. Laravel now treats Homestead as a legacy package and points to Sail as a modern alternative. [Laravel's Homestead docs](https://laravel.com/framework/docs/homestead)
 
-## Laravel’s Homestead
+## Reading a Homestead.yaml
 
-Homestead is Laravel’s suggested development environment for building Laravel applications in PHP. Homestead is packaged as a vagrant box (a virtual machine) and is aimed to simply the initial setup of your Laravel project.
+If I've just cloned an old Laravel project and found a `Homestead.yaml`, these are the fields I'd look for. Here's a small example.
 
-## Why use Homestead?
+```yaml
+ip: "192.168.56.56"
 
-Laravel actually has a fairly specific set of requirements that need to be met if you are to develop for it. Homestead bundles all of these requirements and has them already set up for you in an easy to use [Vagrant](https://www.vagrantup.com/) box. This takes away the uncertainty of setting up multiple development environments the same way, as the box can be shared across your development team.
+folders:
+  - map: ~/code/notes
+    to: /home/vagrant/code/notes
 
-## Do I have to use Homestead while building my Laravel application?
+sites:
+  - map: notes.test
+    to: /home/vagrant/code/notes/public
 
-You don’t have to use Homestead while building your Laravel application, however, you will need to put some effort into setting up your development environment correctly. As of Laravel version 6.x, your local environment needs access to the following:
+databases:
+  - notes
+```
 
-- PHP &gt;= 7.2.0
-- [BCMath PHP Extension](https://www.php.net/manual/en/book.bc.php)
-- [Ctype PHP Extension](https://www.php.net/manual/en/book.ctype.php)
-- [JSON PHP Extension](https://www.php.net/manual/en/book.json.php) (this should be included in your PHP standard library if using the required PHP version mentioned above)
-- [Mbstring PHP Extension](https://www.php.net/manual/en/mbstring.installation.php)
-- [OpenSSL PHP Extension](https://www.php.net/manual/en/book.openssl.php)
-- [PDO PHP Extension](https://www.php.net/manual/en/pdo.installation.php)
-- [Tokenizer PHP Extension](https://www.php.net/manual/en/book.tokenizer.php)
-- [XML PHP Extension](https://www.php.net/manual/en/xml.installation.php)
+- `folders` connects a directory on my machine to a directory inside the VM. I edit the files in `~/code/notes`, and the web server sees them under `/home/vagrant/code/notes`.
+- `sites` tells Nginx which directory to serve for a hostname. The `to` path lives inside the VM. For Laravel, it usually ends in `public`.
+- `databases` tells Homestead which databases to create when it provisions the VM. The app's `.env` still has to connect to the right database. [Homestead configuration reference](https://laravel.com/framework/docs/homestead#configuring-homestead)
 
-With this in mind, I would definitely recommend using Homestead instead of manually managing each of these extensions on every dev-team member’s machines. That being said, the choice is yours!
+## What I'd check when the old app won't load
 
-Hopefully this helps explain what Laravel’s homestead is and why you would use it.[ If you’d like to learn about other interesting topics in PHP, you can find the topic on my site here](/tags/php)! [Additionally, the documentation for Homestead can be found here if you’d like to dig deeper into it](https://laravel.com/docs/6.x/installation)!
+I'd run `vagrant status` from the directory with the `Vagrantfile`, then check that `notes.test` resolves to the configured VM IP on my machine. A local hosts-file entry is one way to do that. If Nginx answers and the app still looks missing, I'd use `vagrant ssh` to check whether the site's `public` directory exists inside the VM. Those checks narrow it down to the VM, the hostname, or the folder mapping before I start changing PHP versions. [Vagrant's command reference](https://developer.hashicorp.com/vagrant/docs/cli) · [Laravel's site mapping docs](https://laravel.com/framework/docs/homestead#configuring-nginx-sites)
+
+For a new Laravel project where I want an isolated stack, I'd start with Sail. If the job is to get an existing Homestead project running, I'd use its checked-in configuration to understand what the app expects first. [Laravel's Sail docs](https://laravel.com/docs/13.x/sail)
