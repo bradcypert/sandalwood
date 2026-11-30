@@ -1,5 +1,4 @@
-{{ $allowed := dict 
-    "rust" "rust/rust-plain.svg"
+{{ $allowed := dict
     "dart" "dart/dart-original.svg"
     "flutter" "flutter/flutter-original.svg"
     "go" "go/go-original-wordmark.svg"
@@ -16,9 +15,12 @@
     "gradle" "gradle/gradle-original.svg"
     "kotlin" "kotlin/kotlin-original.svg"
     "zig" "zig/zig-original.svg"
+    "gleam" "gleam/gleam-original.svg"
     "android" "android/android-original.svg" }}
 
-{{ if isset $allowed . }}
+{{ if eq . "rust" }}
+    <img class="rust-language-logo" src="{{ "icons/rust.svg" | relURL }}" alt="" width="24" height="24" />
+{{ else if isset $allowed . }}
     <img style="display: inline-block" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/{{index $allowed .}}" alt="{{.}}" width="24" height="24" />
 {{ else }}
     {{ . }}

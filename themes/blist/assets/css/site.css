@@ -97,6 +97,14 @@ input:focus-visible {
   background: var(--site-tint);
 }
 
+.rust-language-logo {
+  display: inline-block;
+}
+
+.dark .rust-language-logo {
+  filter: invert(1);
+}
+
 .site-intro a,
 .archive-entry-translations a {
   color: var(--site-accent);
