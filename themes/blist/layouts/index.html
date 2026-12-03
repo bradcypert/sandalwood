@@ -1,17 +1,24 @@
 {{ define "main" }}
-  {{- partial "intro.html" . -}}
-
   {{ $frontBundle := site.Params.frontBundle | default "blog" }}
-  {{ with where site.RegularPages.ByDate.Reverse "Type" $frontBundle }}
-    {{ $featured := index . 0 }}
+  {{ $posts := where site.RegularPages.ByDate.Reverse "Type" $frontBundle }}
+  {{ $featured := false }}
+  {{ with $posts }}
+    {{ $featured = index . 0 }}
     {{ with site.Params.homepage.featuredPost }}
       {{ with site.GetPage . }}
         {{ $featured = . }}
       {{ end }}
     {{ end }}
+  {{ end }}
 
+  {{ partial "intro.html" . }}
+  {{ with $featured }}
+    <section class="home-feature edition-feature" aria-label="Featured article">
+      {{ partial "archive-entry.html" (dict "post" . "lead" true "leadLabel" "Featured article") }}
+    </section>
+  {{ end }}
+  {{ with $posts }}
     <section class="blog-archive" aria-label="Writing">
-      {{ partial "archive-entry.html" (dict "post" $featured "lead" true "leadLabel" "Featured article") }}
       {{ with first 3 (where . "RelPermalink" "ne" $featured.RelPermalink) }}
         <h2 class="browse-heading">Recent posts</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -25,7 +32,6 @@
       {{ end }}
     </section>
   {{ end }}
-
-  {{- partial "language-resources.html" . -}}
-  {{- partial "social.html" . -}}
+  {{ partial "language-resources.html" . }}
+  {{ partial "edition-follow.html" . }}
 {{ end }}

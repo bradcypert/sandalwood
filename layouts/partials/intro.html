@@ -1,18 +1,13 @@
-<section class="site-intro">
-  <div class="container max-w-screen-lg mx-auto px-6 py-12 grid md:grid-cols-2 gap-4 lg:gap-16 items-center">
-    <div>
-      <h1 class="text-4xl font-bold mb-4">{{ site.Params.introTitle | safeHTML}}</h1>
-        <h2 class="text-xl mb-6">{{ site.Params.introSubtitle | default "I write systems code in public — Zig, Gleam, and whatever I'm learning this month." }}</h2>
-
-        <h3 class="text-xl mb-6">{{ site.Params.introBio | default "Who am I?<br>I'm a programming language enthusiast. Sometimes I write. Sometimes I post on YouTube." | safeHTML }}</h3>
-
-
+<section class="site-intro edition-masthead home-masthead" aria-labelledby="home-title">
+  <div class="home-masthead-inner">
+    <div class="home-masthead-copy">
+      <h1 id="home-title">{{ site.Params.introTitle | safeHTML }}</h1>
+      <p class="home-masthead-deck">{{ site.Params.introSubtitle | default "I write systems code in public — Zig, Gleam, and whatever I'm learning this month." }}</p>
+      <p class="home-masthead-bio">{{ site.Params.introBio | default "Who am I?<br>I'm a programming language enthusiast. Sometimes I write. Sometimes I post on YouTube." | safeHTML }}</p>
     </div>
-    {{ $src := resources.Get site.Params.introPhoto }}
-    {{ $title := site.Title }}
-      {{ with $src }}
-        {{ $src := $src.Resize "x600 webp"}}
-        <img class="rounded-lg shadow-sm" src="{{ $src.RelPermalink  }}" height="600" alt="Brad Cypert with his dog Luna" />
-      {{ end }}
+    {{ with resources.Get site.Params.introPhoto }}
+      {{ $photo := .Resize "x600 webp" }}
+      <img class="home-masthead-photo" src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="Brad Cypert with his dog Luna" />
+    {{ end }}
   </div>
 </section>

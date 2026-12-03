@@ -33,16 +33,6 @@ enableGitInfo = true
 
   # The page bundle that is shown on the front page
   frontBundle = "blog"
-  featuredTags = [
-    { slug = "zig", label = "Zig" },
-    { slug = "gleam", label = "Gleam" },
-    { slug = "go", label = "Go" },
-    { slug = "rust", label = "Rust" },
-    { slug = "memory-management", label = "Memory Management" },
-    { slug = "data-structures", label = "Data Structures" },
-    { slug = "linux", label = "Linux" },
-    { slug = "typescript", label = "TypeScript" },
-  ]
 
   # Used to hide the post metadata such as posted date, reading time and word count
   # Can be used at site level or page level

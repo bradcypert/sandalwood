@@ -1,5 +1,6 @@
 {{ define "main" }}
-  {{ if or (and (eq .Kind "section") (eq .Section "blog")) (eq .Kind "term") }}
+  {{ $isBlog := and (eq .Kind "section") (eq .Section "blog") }}
+  {{ if or $isBlog (eq .Kind "term") }}
     {{- partial "blog-archive.html" . -}}
   {{ else }}
 
@@ -33,5 +34,9 @@
   {{- partial "pagination.html" . -}}
   {{ end }}
 
-  {{- partial "social.html" . -}}
+  {{ if $isBlog }}
+    {{ partial "edition-follow.html" . }}
+  {{ else }}
+    {{ partial "social.html" . }}
+  {{ end }}
 {{ end }}

@@ -1,0 +1,36 @@
+{{ $social := site.Params.homepage.social | default dict }}
+{{ $titleID := cond .IsHome "home-follow-title" "edition-follow-title" }}
+{{ $platforms := slice
+  (dict "key" "twitter" "name" "Twitter")
+  (dict "key" "linkedin" "name" "LinkedIn")
+  (dict "key" "xing" "name" "Xing")
+  (dict "key" "github" "name" "GitHub")
+  (dict "key" "medium" "name" "Medium")
+  (dict "key" "reddit" "name" "Reddit")
+  (dict "key" "dribbble" "name" "Dribbble")
+  (dict "key" "youtube" "name" "YouTube")
+  (dict "key" "instagram" "name" "Instagram")
+  (dict "key" "stackoverflow" "name" "Stack Overflow")
+}}
+<section class="edition-follow edition-masthead" aria-labelledby="{{ $titleID }}">
+  <div class="edition-follow-inner">
+    <div class="edition-follow-intro">
+      {{ with resources.Get "/brad-cartoon-headshot.png" }}
+        {{ $portrait := .Resize "x120 webp" }}
+        <img class="edition-follow-portrait" src="{{ $portrait.RelPermalink }}" alt="Cartoon headshot of Brad Cypert" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" loading="lazy" decoding="async" />
+      {{ end }}
+      <h2 id="{{ $titleID }}">{{ $social.title | default "Follow me" }}</h2>
+      {{ with $social.description }}<p>{{ . }}</p>{{ end }}
+    </div>
+    <ul class="edition-follow-links" role="list">
+      {{ range $platform := $platforms }}
+        {{ with index $social $platform.key }}
+          <li><a href="{{ . }}" target="_blank" rel="noopener">{{ $platform.name }}</a></li>
+        {{ end }}
+      {{ end }}
+      {{ with site.Home.OutputFormats.Get "RSS" }}
+        <li><a href="{{ .RelPermalink }}" target="_blank" rel="noopener">RSS feed</a></li>
+      {{ end }}
+    </ul>
+  </div>
+</section>

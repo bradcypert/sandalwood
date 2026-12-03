@@ -1,0 +1,18 @@
+{{ define "main" }}
+  <header class="edition-masthead">
+    <div class="edition-frame edition-heading about-heading">
+      <h1 class="edition-title">{{ .Title }}</h1>
+      {{ with resources.Get .Params.portrait }}
+        {{ $portrait := .Resize "400x webp" }}
+        <img class="about-portrait" src="{{ $portrait.RelPermalink }}" alt="Brad Cypert" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}" />
+      {{ end }}
+    </div>
+  </header>
+  <div class="edition-page">
+    <article class="edition-frame about-copy">
+      {{ .Content }}
+      {{ partial "ai-assisted.html" . }}
+    </article>
+  </div>
+  {{ partial "edition-follow.html" . }}
+{{ end }}

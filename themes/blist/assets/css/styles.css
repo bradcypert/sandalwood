@@ -7,6 +7,8 @@
 @import "./post-cover.css";
 @import "./blog-archive.css";
 @import "./resource-notebook.css";
+@import "./edition.css";
+@import "./home-edition.css";
 /* Paginator */
 @import "./paginator.css";
 /* Tailwind's utility classes - generated based on config file */

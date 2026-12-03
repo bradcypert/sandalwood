@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="{{ .Lang }}" itemscope itemtype="http://schema.org/WebPage">
   {{- partial "head.html" . -}}
-  <body class="relative flex flex-col min-h-screen">
+  {{- $edition := or .IsHome (eq .Layout "about") (and (in (slice "section" "page") .Kind) (eq .Section "blog")) (and (eq .Kind "taxonomy") (eq .Data.Plural "tags")) -}}
+  <body class="relative flex flex-col min-h-screen{{ if $edition }} site-edition{{ end }}">
     {{- partial "header.html" . -}}
     <main class="flex-1">
     {{- block "main" . }}{{- end }}
     </main>
-    {{- partial "footer.html" . -}}
+    {{- partial "footer.html" (dict "page" . "edition" $edition) -}}
     {{ if .Store.Get "hasMermaid" }}
       <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12.3.0/dist/mermaid.esm.min.mjs';

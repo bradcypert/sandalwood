@@ -1,9 +1,9 @@
 {{- $showMeta := not (or site.Params.hideMeta .Params.hideMeta) -}}
 {{- $contents := .TableOfContents -}}
 {{- $showContents := eq (len (findRE `<a href="#` $contents 2)) 2 -}}
-<article class="post-cover" aria-labelledby="post-title">
-  <header class="post-cover-hero">
-    <div class="post-cover-heading{{ with .Description }} post-cover-heading-with-deck{{ end }}">
+<article class="post-cover edition-page" aria-labelledby="post-title">
+  <header class="post-cover-hero edition-masthead">
+    <div class="post-cover-heading edition-frame{{ with .Description }} post-cover-heading-with-deck{{ end }}">
       {{ range first 1 (.GetTerms "tags") }}
         <a class="post-cover-topic" href="{{ .RelPermalink }}">{{ .LinkTitle | humanize }}</a>
       {{ end }}
@@ -17,11 +17,12 @@
   {{ with partial "post-image.html" . }}
     {{ $width := int (math.Min .Width 1680) }}
     {{ $large := .Resize (printf "%dx webp q84" $width) }}
-    <figure class="post-cover-art">
+    <figure class="post-cover-art edition-frame">
       <img src="{{ $large.RelPermalink }}"
         {{ if gt $width 720 }}
           {{ $small := .Resize "720x webp q82" }}
-          srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w" sizes="100vw"
+          srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w"
+          sizes="(min-width: 77rem) 68rem, (min-width: 23rem) 89vw, calc(100vw - 2.5rem)"
         {{ end }}
         width="{{ $large.Width }}" height="{{ $large.Height }}" alt="" fetchpriority="high" />
     </figure>

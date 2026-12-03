@@ -1,6 +1,7 @@
 {{ define "main" }}
   {{ if eq .Section "blog" }}
     {{ partial "post-cover.html" . }}
+    {{ partial "edition-follow.html" . }}
   {{ else }}
   {{ $lastmodstr := (partial "date.html" (dict "date" .Lastmod "language" $.Page.Language "format" "long")) }}
   {{ $datestr := (partial "date.html" (dict "date" .Date "language" $.Page.Language "format" "long")) }}
@@ -67,7 +68,6 @@
     {{ .Content | safeHTML }}
     {{ partial "ai-assisted.html" . }}
   </article>
-  {{ end }}
-
   {{- partial "social.html" . -}}
+  {{ end }}
 {{ end }}
