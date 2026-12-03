@@ -113,14 +113,31 @@ input:focus-visible {
 }
 
 .site-intro h1,
-.home-latest h2 {
+.browse-heading {
   font-family: var(--site-display);
   letter-spacing: -0.025em;
   line-height: 1.12;
 }
 
-.home-latest {
-  border-block: 1px solid var(--site-rule);
+.browse-heading {
+  margin-block-end: 1rem;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-weight: 700;
+}
+
+.all-tags {
+  margin-block-start: 2rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--site-rule);
+}
+
+.all-tags summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.all-tags[open] summary {
+  margin-block-end: 1rem;
 }
 
 .site-action {

@@ -5,7 +5,7 @@
     <a class="archive-entry-link" href="{{ .RelPermalink }}" aria-labelledby="{{ $titleID }}">
       <div class="archive-entry-copy">
         <div class="archive-entry-meta">
-          {{ if $lead }}<span class="archive-latest">Latest post</span>{{ end }}
+          {{ if $lead }}<span class="archive-latest">{{ $.leadLabel | default "Latest post" }}</span>{{ end }}
           {{ if not (or site.Params.hideMeta .Params.hideMeta .Date.IsZero) }}
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" (dict "date" .Date "language" .Language "format" "long") | strings.TrimSpace }}</time>
           {{ end }}

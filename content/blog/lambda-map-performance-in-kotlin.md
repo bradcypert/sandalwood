@@ -96,6 +96,6 @@ It’s certainly a micro-optimization on the performance scale, but:
 
 Anyways, that’s an interesting tidbit that I feel Intellij doesn’t help you with very much (It can’t do _everything_ for you). Hopefully this was helpful!
 
-If you’d like to learn more about Kotlin, [you can check out my other Kotlin posts here](http://www.bradcypert.com/category/kotlin/)!
+If you’d like to learn more about Kotlin, [you can check out my other Kotlin posts here](/kotlin-resources/)!
 
 “Bytecode Break” was borrowed from [this fantastic talk](https://www.youtube.com/watch?v=Fzt_9I733Yg) by [Huyen Tue Dao](https://www.randomlytyping.com/).

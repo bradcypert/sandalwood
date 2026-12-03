@@ -218,7 +218,7 @@ Likely, dimensions seem to be the correct way to store your `dp` or `dip` relate
 
 Instead of simply adjusting the value in your layout, you must now locate the dimensions file for it and adjust the value there. While you could still make the case for keeping all values in `dimens.xml`, I personally feel that this is overkill.
 
-If you’d like to learn more about more about Android development, you can find [more of my posts on the subject here](/category/android/)! Additionally, you can [find the documentation for Dimensions here!](https://developer.android.com/guide/topics/resources/more-resources#Dimension) Thanks for reading!
+If you’d like to learn more about more about Android development, you can find [more of my posts on the subject here](/tags/android/)! Additionally, you can [find the documentation for Dimensions here!](https://developer.android.com/guide/topics/resources/more-resources#Dimension) Thanks for reading!
 
 ```
 

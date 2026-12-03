@@ -1,19 +1,47 @@
 {{ define "main" }}
+  {{ $isTags := eq .Data.Plural "tags" }}
+  {{ if $isTags }}
+    <header class="post-cover-hero">
+      <div class="archive-heading">
+        <h1 class="post-cover-title">{{ .Title }}</h1>
+      </div>
+    </header>
+  {{ else }}
+    <h1 class="container px-6 pt-6 mx-auto text-3xl font-bold">{{ .Title }}</h1>
+  {{ end }}
 
-  <h1 class="container px-6 pt-6 mx-auto text-3xl font-bold">{{ .Title }}</h1>
-
-  <div class="container p-6 mx-auto">
-    <div class="flex flex-wrap gap-3">
-      {{ range .Data.Terms.ByCount }}
-        <a href="{{ .Page.Permalink }}" class="term-link">
-          <span class="font-medium">{{ .Page.Title }}</span>
-          <span class="term-count">
-            {{ .Count }}
-          </span>
-        </a>
+  <div class="{{ if $isTags }}blog-archive{{ else }}container p-6 mx-auto{{ end }}">
+    {{ if $isTags }}
+      {{ with site.Params.featuredTags }}
+        <h2 class="browse-heading">Explore a topic</h2>
+        <ul class="flex flex-wrap gap-3">
+          {{ range $tag := . }}
+            {{ with site.GetPage (printf "/tags/%s" $tag.slug) }}
+              <li>
+                <a href="{{ .RelPermalink }}" class="term-link">
+                  <span class="font-medium">{{ $tag.label }}</span>
+                  <span class="term-count">{{ len .Pages }}</span>
+                </a>
+              </li>
+            {{ end }}
+          {{ end }}
+        </ul>
       {{ end }}
-    </div>
+      <details class="all-tags">
+        <summary>All tags</summary>
+    {{ end }}
+    <ul class="flex flex-wrap gap-3">
+      {{ range .Data.Terms.ByCount }}
+        <li>
+          <a href="{{ .Page.RelPermalink }}" class="term-link">
+            <span class="font-medium">{{ .Page.Title }}</span>
+            <span class="term-count">{{ .Count }}</span>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+    {{ if $isTags }}</details>{{ end }}
   </div>
-  
+
   {{- partial "social.html" . -}}
 {{ end }}

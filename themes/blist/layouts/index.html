@@ -1,27 +1,31 @@
 {{ define "main" }}
   {{- partial "intro.html" . -}}
 
-  {{- partial "language-resources.html" . -}}
-
   {{ $frontBundle := site.Params.frontBundle | default "blog" }}
-
-  <div class="home-latest p-6 mx-auto">
-    <h2 class="text-2xl text-center">Hot off the press</h2>
-    <div class="container p-6 mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-8">
-      {{ range first 6 (where site.RegularPages.ByDate.Reverse "Type" $frontBundle)  }}
-        {{- partial "blog-card.html" . -}}
+  {{ with where site.RegularPages.ByDate.Reverse "Type" $frontBundle }}
+    {{ $featured := index . 0 }}
+    {{ with site.Params.homepage.featuredPost }}
+      {{ with site.GetPage . }}
+        {{ $featured = . }}
       {{ end }}
-    </div>
-  </div>
+    {{ end }}
 
-  {{ if gt (len (where site.RegularPages.ByDate.Reverse "Type" $frontBundle)) 6 }}
-  <div class="text-center my-8">
-    <a class="site-action"
-      href="{{ (index (site.Menus.main) 0).URL | absLangURL }}" lang="{{ .Lang }}">
-      {{ i18n "morePosts" }}
-    </a>
-  </div>
+    <section class="blog-archive" aria-label="Writing">
+      {{ partial "archive-entry.html" (dict "post" $featured "lead" true "leadLabel" "Featured article") }}
+      {{ with first 3 (where . "RelPermalink" "ne" $featured.RelPermalink) }}
+        <h2 class="browse-heading">Recent posts</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {{ range . }}
+            {{ partial "blog-card.html" . }}
+          {{ end }}
+        </div>
+      {{ end }}
+      {{ with site.GetPage (printf "/%s" $frontBundle) }}
+        <a class="site-action mt-6" href="{{ .RelPermalink }}">{{ i18n "morePosts" }}</a>
+      {{ end }}
+    </section>
   {{ end }}
 
+  {{- partial "language-resources.html" . -}}
   {{- partial "social.html" . -}}
 {{ end }}

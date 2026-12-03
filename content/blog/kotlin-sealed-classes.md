@@ -134,4 +134,4 @@ Its important to note that `is CalendarFormat.Years ->` will smart-cast the form
 
 ## Conclusion
 
-And that’s a quick primer on sealed classes. You can learn more at the [documentation page on sealed classes](https://kotlinlang.org/docs/reference/sealed-classes.html). Interested in learning more about Kotlin? [Check out my other Kotlin articles here](http://www.bradcypert.com/category/kotlin/)!
+And that’s a quick primer on sealed classes. You can learn more at the [documentation page on sealed classes](https://kotlinlang.org/docs/reference/sealed-classes.html). Interested in learning more about Kotlin? [Check out my other Kotlin articles here](/kotlin-resources/)!

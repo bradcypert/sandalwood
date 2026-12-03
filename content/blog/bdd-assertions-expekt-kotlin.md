@@ -104,4 +104,4 @@ object DollarFormatter {
 ```
 
 Regardless of which assertion library you use, both of our tests should pass now! Hopefully you feel that you’ve had a good opportunity to sample a BDD library (Expekt) and see how easy it is to use Expekt to write concise and clear test cases!
-Interested in learning more about Kotlin? [Check out my other Kotlin related posts here!](http://www.bradcypert.com/category/kotlin/)
+Interested in learning more about Kotlin? [Check out my other Kotlin related posts here!](/kotlin-resources/)

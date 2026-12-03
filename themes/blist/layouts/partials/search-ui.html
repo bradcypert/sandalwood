@@ -1,4 +1,4 @@
-<div class="search-ui hidden" role="search" aria-label="Search posts">
+<div id="site-search" class="search-ui hidden" role="search" aria-label="Search posts">
   <div class="search-inner">
     <div class="relative">
       <div class="my-4 text-center text-2xl font-bold">Search</div>
@@ -15,12 +15,13 @@
 
     <input type="search" aria-label="Search posts" placeholder="Enter search query" />
 
-    <div class="search-results text-lg font-medium my-4 hidden">Results</div>
-    <ul class="search-list my-2">
+    <p class="search-status text-center my-8 hidden" role="status"></p>
+    <div id="search-results-heading" class="search-results text-lg font-medium my-4 hidden">Results</div>
+    <ul class="search-list my-2" aria-labelledby="search-results-heading">
 
     </ul>
 
-    <div class="no-results text-center my-8 hidden">
+    <div class="no-results text-center my-8 hidden" role="status">
       <div class="text-xl font-semibold mb-2">No results found</div>
       <p class="font-light text-sm">Try adjusting your search query</p>
     </div>

@@ -23,6 +23,6 @@ KotlinToday is still new and consists of a very small list of bloggers that I’
 
 If you’re interested in having your blog listed on KotlinToday.com, please feel out the super-short form in the sidebar of the site. Thanks!
 
-Want to find more of my personal posts on Kotlin? [Click here](http://www.bradcypert.com/category/kotlin/)!
+Want to find more of my personal posts on Kotlin? [Click here](/kotlin-resources/)!
 
 ~~Want to find more Kotlin posts by other developers? [Click Here](http://www.kotlintoday.com)!~~ KotlinToday shut down after several years. Thank you for visiting the site for your Kotlin News.

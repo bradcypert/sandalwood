@@ -1,5 +1,26 @@
-{{- $.Scratch.Add "index" slice -}}
-{{- range .Site.RegularPages -}}
-    {{- $.Scratch.Add "index" (dict "title" .Title "tags" .Params.tags "date" .Params.Lastmod "categories" .Params.categories "contents" .Summary "permalink" .Permalink) -}}
+{{- $index := slice -}}
+{{- range site.RegularPages -}}
+  {{- $headings := slice -}}
+  {{- with .Fragments -}}
+    {{- range .HeadingsMap -}}
+      {{- $headings = $headings | append (.Title | plainify | htmlUnescape) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $date := "" -}}
+  {{- if not (or site.Params.hideMeta .Params.hideMeta .Date.IsZero) -}}
+    {{- $date = .Date.Format "2006-01-02" -}}
+  {{- end -}}
+  {{- $summary := or .Description .Summary | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace | truncate 180 | htmlUnescape -}}
+  {{- $body := .Plain | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace -}}
+  {{- $index = $index | append (dict
+    "title" .Title
+    "tags" .Params.tags
+    "date" $date
+    "categories" .Params.categories
+    "headings" $headings
+    "contents" $summary
+    "body" $body
+    "permalink" .Permalink
+  ) -}}
 {{- end -}}
-{{- $.Scratch.Get "index" | jsonify -}}
+{{- $index | jsonify -}}

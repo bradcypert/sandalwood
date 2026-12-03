@@ -72,7 +72,7 @@ You’ll notice that we used Kotlin’s `lateinit` modifier on our view binding.
 
 And that’s all you need to do to get setup with ButterKnife on Android with Kotlin. Happy coding!
 
-Interested in learning more about Kotlin? You can [check out my other Kotlin articles here](http://www.bradcypert.com/category/kotlin/)!
+Interested in learning more about Kotlin? You can [check out my other Kotlin articles here](/kotlin-resources/)!
 
 ```
 

@@ -76,4 +76,4 @@ I’ve mentioned the **Project Backlog** and the **Sprint Backlog** at this poin
 
 The Sprint Backlog is all of the work that hasn’t been started by the development team yet and is created during the Sprint Planning event.
 
-Want to learn more about leadership? [Find more of my Leadership related posts here.](http://www.bradcypert.com/category/leadership/)
+Want to learn more about leadership? [Find more of my Leadership related posts here.](/tags/leadership/)
