@@ -8,14 +8,27 @@ permalink: /java-resources
 author: "Brad Cypert"
 excerpt: ""
 type: page
+layout: resource-notebook
+resource:
+  lead: >-
+    I played a game called Anarchy Online that let you write scripts, which I thought was pretty
+    cool. I took a Java class in high school after that and, well, here we are.
+  featured:
+    title: "How to use Java’s Enums"
+    url: "/a-beginners-guide-to-java-enums/"
+    note: >-
+      I start with a compass, which is about as good an excuse as any to ask what Java can do
+      with a handful of fixed choices.
 ---
 
-Java is a language and a platform. Oracle maintains it. The "write once, run anywhere" line is still the thing people remember, and it's still roughly true: servers, phones, and a surprising number of devices that aren't either.
+I wrote Java in school and then wrote it for a living, so I've had plenty of time to complain about how much typing it takes. I've also been pretty grateful for all those words when I've had to open an old class and work out what it's doing.
 
-Java is also how I got into this career. High school classes, then college, then years of writing it for a living. Verbosity is real. So is the fact that you can read a Java codebase ten years later and usually tell what it does.
+<!--more-->
 
-Enums, builders, and reflection. That's the stuff I kept having to look up or explain.
+## More on Java
 
-- [How to use Java’s Enums](/a-beginners-guide-to-java-enums/) — Enums as more than a list of names. Methods, fields, and why they beat magic strings.
-- [The Builder Design Pattern](/design-patterns-builder/) — Optional constructor arguments get out of hand. A builder is the clean way out.
-- [Reflection](/intro-to-reflection-in-java/) — Inspect classes at runtime. Powerful, easy to abuse, and poorly documented compared to everything else in the JDK.
+[The Builder Design Pattern](/design-patterns-builder/)
+: If adding one optional setting means writing yet another constructor, this is usually how I get myself out of it.
+
+[Reflection](/intro-to-reflection-in-java/)
+: I had an idea for a web framework and one small problem. How would it know what to do with a class it had never seen before?

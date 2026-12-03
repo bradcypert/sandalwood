@@ -9,24 +9,44 @@ author: "Brad Cypert"
 excerpt: ""
 type: page
 id: 2232
+layout: resource-notebook
+resource:
+  lead: >-
+    I like how much Zig makes me think about what the computer is doing. I also thought it'd be
+    fun to build my own database, so I've given myself plenty of chances to think about it.
+  featured:
+    title: "Interfaces in Zig"
+    url: "/interfaces-in-zig/"
+    note: >-
+      I kept running into interfaces in the Zig standard library and wanted to see how they
+      worked. I started by looking at an allocator.
 ---
 
-Blazingly fast. No hidden control flow. No hidden memory allocations. No preprocessor. No macros. Zig is a blessing to the programming language community.
+That database is [LowkeyDB](https://github.com/bradcypert/lowkeydb). One of my favorite things about a project like this is getting stuck on something I thought I understood. Once I've figured it out, writing it down usually helps me catch the bit I was still hand-waving.
 
-I keep coming back to Zig when I want to see what the computer is actually doing. The compiler is honest with you, which is refreshing after years of languages that try to be helpful behind your back.
+<!--more-->
 
-Lately that's been wrapping C libraries, picking a release mode, and a B+ tree for [LowkeyDB](https://github.com/bradcypert/lowkeydb).
+## More on Zig
 
-### Language internals
+{{< resource-topic title="Language internals" id="language-internals" open=true >}}
 
-- [Interfaces in Zig](/interfaces-in-zig/) — Zig has no `interface` keyword, but the standard library is full of them. Vtables, `anyopaque`, and when you shouldn't bother.
-- [Zig's release modes](/zigs-release-modes/) — Debug, ReleaseSafe, ReleaseFast, ReleaseSmall. Four ways to compile, and they aren't interchangeable.
-- [Multithreading in Zig](/multithreading-zig/) — Thread pools, mutexes, and wait groups, mostly because I wanted tests to run in parallel without lying to myself about safety.
-- [Using C libraries in Zig](/using-c-libraries-in-zig/) — Zig's C interop is one of the best reasons to try the language. I walked through ImageMagick and a sepia filter to prove it.
-- [Add git dependencies with zig fetch](/adding-dependencies-to-your-zig-project-with-zig-fetch/) — How I pull a git dependency into a Zig project.
+[Zig's release modes](/zigs-release-modes/)
+: I think it's worth knowing what you're asking the compiler to do when you pick a release mode. This is my attempt to make the choice easier to remember.
 
-### Systems projects
+[Multithreading in Zig](/multithreading-zig/)
+: My tests were taking longer than I wanted. I tried running them together and got an excuse to learn a bit more about threads in Zig.
 
-The point of learning Zig, for me, is building systems with it.
+[Using C libraries in Zig](/using-c-libraries-in-zig/)
+: I wanted to see how it felt to use a C library from Zig. The photo in the post came out a little more sepia than it went in.
 
-- [Writing a B+ Tree in Zig](/writing-a-b-tree-in-zig/) — Pages, splits, and the storage engine work behind LowkeyDB.
+[Add git dependencies with zig fetch](/adding-dependencies-to-your-zig-project-with-zig-fetch/)
+: I had to read the Zig CLI's source to get this working. Hopefully the post can spare you the trouble.
+
+{{< /resource-topic >}}
+
+{{< resource-topic title="Systems projects" id="systems-projects" >}}
+
+[Writing a B+ Tree in Zig](/writing-a-b-tree-in-zig/)
+: At some point a database has to put the data somewhere and be able to find it again. Here's what I built for that part of LowkeyDB.
+
+{{< /resource-topic >}}

@@ -11,7 +11,15 @@
     {{- $date = .Date.Format "2006-01-02" -}}
   {{- end -}}
   {{- $summary := or .Description .Summary | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace | truncate 180 | htmlUnescape -}}
-  {{- $body := .Plain | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace -}}
+  {{- $body := .Plain -}}
+  {{- with .Params.resource -}}
+    {{- $feature := .featured -}}
+    {{- $body = printf "%s %s %s %s" .lead $feature.title $feature.note $body -}}
+    {{- with $feature.companion -}}
+      {{- $body = printf "%s %s %s" $body .title .note -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $body = $body | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace -}}
   {{- $index = $index | append (dict
     "title" .Title
     "tags" .Params.tags

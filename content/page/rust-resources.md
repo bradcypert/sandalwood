@@ -8,21 +8,42 @@ permalink: /rust-resources
 author: "Brad Cypert"
 excerpt: ""
 type: page
+layout: resource-notebook
+resource:
+  lead: >-
+    I tend to learn a language by finding an excuse to build something in it. With Rust, one of
+    those excuses was that counting votes at our chili cookoff was getting old.
+  featured:
+    title: "Chili cookoff with Rust, Rocket, Render, and Supabase"
+    url: "/chili-cookoff-with-rust-rocket-render-and-supabase/"
+    note: >-
+      We were counting chili votes out of a hat. I was learning Rust, and apparently that was
+      all the excuse I needed to write a web server.
+    label: "Featured project"
 ---
 
-Memory safety without a GC. Rust's type system is the part that stuck with me.
+I was also learning a bit of machine learning and wanted to see if a program could tell country Taylor Swift from pop Taylor Swift. I had to write a fair amount of Rust to find out, which was most of the point.
 
-Traits feel like they were designed by someone who'd already been burned by inheritance, which is a compliment. `Drop`, `From`, and `Into` are small ideas that show up in almost every non-trivial crate. When I want the compiler to argue with me before production does, this is the language I reach for.
+<!--more-->
 
-### Language
+## More on Rust
 
-- [Rust's Drop trait](/rust-drop-trait/) — One method, and it's the place you free what you claimed. Most of RAII is hiding in here.
-- [From and Into](/rust-from-into/) — Converting types without a pile of ad-hoc helper functions. `From` is the one you implement; `Into` comes along for the ride.
-- [Boxing things in Rust](/boxing-things-in-rust/) — `Box` is a smart pointer to a heap allocation. That sentence is easy. Using it on purpose is the post.
+{{< resource-topic title="Language" id="language" open=true >}}
 
-### Projects
+[Rust's Drop trait](/rust-drop-trait/)
+: Rust does some cleaning up when a value goes away. I wanted to know what happens if I need it to clean up something of mine, too.
 
-I learn languages by building something slightly too big.
+[From and Into](/rust-from-into/)
+: I kept seeing two different names for turning one type into another, so I sat down to work out how they fit together.
 
-- [Naive Bayes Classifier in Rust trained on Taylor Swift lyrics](/naive-bayes-classifier-in-rust-with-taylor-swift/) — A classifier, a corpus, and a joke that got out of hand.
-- [Chili cookoff with Rust, Rocket, Render, and Supabase](/chili-cookoff-with-rust-rocket-render-and-supabase/) — A yearly cookoff needed a site. Rust and Rocket were the stack that actually shipped.
+[Boxing things in Rust](/boxing-things-in-rust/)
+: Putting something in a box sounds pretty straightforward. Here's why I might do it in Rust.
+
+{{< /resource-topic >}}
+
+{{< resource-topic title="Projects" id="projects" >}}
+
+[Naive Bayes Classifier in Rust trained on Taylor Swift lyrics](/naive-bayes-classifier-in-rust-with-taylor-swift/)
+: Could a program tell whether a lyric sounded more like country Taylor Swift or pop Taylor Swift? I had to find out.
+
+{{< /resource-topic >}}

@@ -1,6 +1,6 @@
 ---
 title: "Kotlin Resources"
-description: "Kotlin is a cross-platform, statically-typed language that often targets the JVM. Web, Android, and more."
+description: "What I missed about Kotlin after going back to Java, plus my posts on testing, Ktor, and Android."
 date: 2020-01-09
 lastmod: 2026-10-03
 status: publish
@@ -9,40 +9,82 @@ author: "Brad Cypert"
 excerpt: ""
 type: page
 id: 2232
+layout: resource-notebook
+resource:
+  lead: >-
+    I spent a few years using Kotlin for Android and for servers. When I went back to Java,
+    I kept running into little spots where I wanted to write Kotlin again.
+  featured:
+    title: Sealed Classes
+    url: /kotlin-sealed-classes/
+    note: >-
+      What does a year need to know that a month doesn't? A calendar formatter turned out to be
+      a good place to show why I like sealed classes.
 ---
 
-Kotlin is a statically typed language that usually targets the JVM. I've used it for Android, for servers, and for the stretch of years when it was the obvious next step after Java.
+I'd gotten a little spoiled by sealed classes. I could add a case and let the compiler point me to the `when` expressions that needed updating. I missed sequences too, especially when I was just filtering a list and mapping over the results. It felt silly to make a list just to turn around and make another one.
 
-It's a pleasant language. Null safety is the feature people quote. Sealed classes and sequences are the ones I actually missed when I went back to Java. Ktor is the server framework I reached for when I wanted Kotlin on the backend without Spring.
+<!--more-->
 
-### Core Kotlin
+## More on Kotlin
 
-- [Kotlin Sequences](/sequence-a-kotlin-type/) — Lazy collections. Use them when you don't want every intermediate list.
-- [Sealed Classes](/kotlin-sealed-classes/) — Restricted hierarchies. `when` becomes exhaustive, which is the whole appeal.
+{{< resource-topic title="Core Kotlin" id="core-kotlin" open=true >}}
 
-### Testing
+[Kotlin Sequences](/sequence-a-kotlin-type/)
+: How many lists did Kotlin just make for a few lines of code? That's why I wrote this one.
 
-Kotlin's testing story is fine. These two spots weren't obvious.
+{{< /resource-topic >}}
 
-- [Testing via Expekt](/bdd-assertions-expekt-kotlin/) — BDD-style assertions when I wanted the test to read like a sentence.
-- [Testing Companion Objects](/static-methods-companion-objects-and-testing/) — Companion objects as the testable stand-in for static methods.
+{{< resource-topic title="Testing" id="testing" >}}
 
-### Web
+[BDD Assertions with Expekt](/bdd-assertions-expekt-kotlin/)
+: I just wanted a test for a dollar formatter that read like something I could say out loud.
 
-Ktor doesn't give you controllers. You can still structure a service like you have them.
+[Static Methods, Companion Objects, and Testing](/static-methods-companion-objects-and-testing/)
+: I was used to reaching for static methods in Java. Here's where I ended up when I wanted to test the same sort of code in Kotlin.
 
-- [Dependency Injection via The Facade Pattern](/the-facade-pattern-for-simple-dependency-injection/) — A small facade instead of a DI framework for everything.
-- [Controllers in the KTOR web framework](/controllers-in-ktor/) — Extract routes into something that looks like a controller, because a single routing file doesn't stay small.
+{{< /resource-topic >}}
 
-### Android
+{{< resource-topic title="Ktor" id="web" >}}
 
-Android is a mobile OS. Development is mostly Kotlin, with a long Java history underneath.
+I wrote both of these while building the same API. I got the routes out of one big file and immediately had a new question. How was I going to get the data to them?
 
-- [SurfaceFlinger](/what-is-androids-surfaceflinger/) — The compositor. Worth knowing even if you never touch it directly.
-- [Testing views via FormatterObjects](/formatter-objects-testable-fragments/) — Pull view formatting out of the fragment so you can test it.
-- [What is Proguard?](/what-the-heck-is-androids-proguard/) — Shrinking and obfuscation, and why your release build suddenly can't find a class.
-- [Overriding Button Styles](/overriding-button-styles-in-android/) — Theme and style overrides without fighting the framework for an afternoon.
-- [When to use a Dimensions file](/the-complete-guide-to-dimensions-in-android/) — `dp`, `sp`, and why a dimensions file beats magic numbers in layouts.
-- [Using Butterknife with Kotlin](/using-butterknife-kotlin/) — View binding from a Java library, used from Kotlin.
-- [Pending Intents](/android-pending-intents/) — An intent you can hand to another app and still have around if your process dies.
-- [ListView/RecyclerView](/android-listview-recyclerview-adapters/) — When to use which, and how to write an adapter for both.
+[Controllers in Ktor](/controllers-in-ktor/)
+: My routes were all in the same place, which was lovely right up until I had to find one. Here's how I split them up.
+
+[The Facade Pattern for Simple Dependency Injection](/the-facade-pattern-for-simple-dependency-injection/)
+: I looked at Dagger and Koin and then looked at my little app again. The solution I ended up with was a lot smaller.
+
+{{< /resource-topic >}}
+
+{{< resource-topic title="Android" id="android" >}}
+
+A couple of these came from a little todo app I called Turnip. You'd be surprised how much Android there is to learn just to put some tasks on a screen.
+
+[What Is Android's SurfaceFlinger?](/what-is-androids-surfaceflinger/)
+: Your app draws one part of the screen. Who puts it together with the status bar and everything else?
+
+[Formatter Objects for Testable Fragments](/formatter-objects-testable-fragments/)
+: The example is a New Year's Eve countdown. I wanted to test when it would show fireworks without trying to get the screen into that state.
+
+[Overriding Button Styles](/overriding-button-styles-in-android/)
+: I thought Turnip's toggle button looked like it belonged in a flight simulator from 1998. I kept the button and changed how it looked.
+
+[When to Use a Dimensions File](/the-complete-guide-to-dimensions-in-android/)
+: A grid in one of my apps needed its cells and headers to agree on their size, which is where this post started.
+
+[Pending Intents](/android-pending-intents/)
+: You tap a text notification and expect the right conversation to open. I wanted to know how to make that happen even if my app had stopped running.
+
+[ListView, RecyclerView, and Adapters](/android-listview-recyclerview-adapters/)
+: I pulled the list code out of my Turnip tutorial so I could spend a bit more time on what goes into each version.
+
+### Older Android tooling
+
+[What Is ProGuard?](/what-the-heck-is-androids-proguard/)
+: If an older Android project has a file full of ProGuard rules and you've wondered what it's doing there, here's the explanation I'd have wanted.
+
+[Using ButterKnife with Kotlin](/using-butterknife-kotlin/)
+: I liked the way ButterKnife looked in my code enough to put up with a few quirks when I switched over to Kotlin.
+
+{{< /resource-topic >}}

@@ -1,0 +1,6 @@
+<details class="resource-notebook-topic"{{ if .Get "open" }} open{{ end }}>
+  <summary>{{ .Get "title" }}</summary>
+  <div id="{{ .Get "id" }}" class="resource-notebook-topic-content">
+    {{ .Page.RenderString (dict "display" "block") .Inner }}
+  </div>
+</details>

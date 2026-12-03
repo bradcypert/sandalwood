@@ -9,43 +9,69 @@ author: "Brad Cypert"
 excerpt: ""
 type: page
 id: 2232
+layout: resource-notebook
+resource:
+  lead: >-
+    I've written my share of React, though some of the JavaScript I've had the most fun with is
+    the stuff I've snuck onto this blog. I wanted more out of my code blocks, so naturally I
+    spent some time writing code to show code.
+  featured:
+    title: "What is a Partial in TypeScript?"
+    url: "/typescript-what-is-a-partial/"
+    note: >-
+      Say somebody edits their profile and skips the bio. Did they mean to clear it? That's the
+      question this post works through.
 ---
 
-The language(s) of the web. TypeScript as well as JavaScript library and framework articles can be found here, too.
+I got into TypeScript when I got tired of guessing what was in an object at two in the morning. If you've ever put a log statement in just to see what an object actually looks like, you know the feeling.
 
-I've written a lot of JavaScript. Some of it was vanilla because that was the right call. A lot of it was React, because that's where the work was. TypeScript showed up when I got tired of guessing what an object contained at 2am.
+<!--more-->
 
-## Vanilla JavaScript
+## More on JavaScript
 
-Sometimes vanilla is best. No extra libraries required.
+{{< resource-topic title="Vanilla JavaScript" id="vanilla-javascript" open=true >}}
 
-- [How to use Generators](/javascript-generators/) — Lazy evaluation for large ranges and work you don't want to do all at once.
+[How to use Generators](/javascript-generators/)
+: I came to this from Clojure, where I'd gotten used to asking for the next value without having to work out the rest of them first.
 
-## React
+{{< /resource-topic >}}
 
-React is a library for writing components in JavaScript and JSX. Most of what I wrote about it is hooks, because that's where I got stuck.
+{{< resource-topic title="React" id="react" >}}
 
-- [How to fetch data when a component mounts with Hooks.](/fetching-data-with-react-hooks/) — `useEffect` plus a fetch, without turning the component into a mess.
-- [Preventing access to React Router Routes](/auth-guarding-react-router-routes/) — Guarding routes so unauthenticated users don't wander into pages they shouldn't see.
-- [Autosaving Data via HTTP with React Hooks](/autosaving-with-react-hooks/) — `useEffect` and `useState` as a boring, reliable autosave.
-- [Setup React with TypeScript](/how-do-i-use-typescript-with-react/) — Getting TypeScript into a React project without a ceremony.
-- [Lifecycle Methods and Hooks](/understanding-react-lifecycle-methods/) — The class lifecycle mapped onto hooks, which is the mental model I use.
+[Fetching data when a component mounts with hooks](/fetching-data-with-react-hooks/)
+: You open a page and it needs to go get its data. This was one of the first things I wanted to know how to do with hooks.
 
-## TypeScript
+[Preventing access to React Router Routes](/auth-guarding-react-router-routes/)
+: Here's what I did when part of a React app needed to send you to sign in before it let you through.
 
-TypeScript is JavaScript plus types, plus a few utilities that save you from duplicating interfaces.
+[Autosaving Data via HTTP with React Hooks](/autosaving-with-react-hooks/)
+: As soon as I'd written enough in a text field to be annoyed at losing it, I'd want it to save itself. Here's a little example.
 
-- [What is a Partial in TypeScript?](/typescript-what-is-a-partial/) — A type for "some of these fields," which is most update payloads.
-- [Tupels in TypeScript](/typescript-tuples/) — Arrays with a fixed shape. Yes, the filename still says tupels.
+[Setup React with TypeScript](/how-do-i-use-typescript-with-react/)
+: This is the setup I used to get TypeScript into a React project. It comes from the Create React App days.
 
-## Web Components
+[Lifecycle Methods and Hooks](/understanding-react-lifecycle-methods/)
+: I learned React with classes. This was my way of working out where the things I used to do there would go with hooks.
 
-This site is a Hugo blog with a few web components bolted on.
+{{< /resource-topic >}}
 
-- [Adding Web Components to a Hugo Blog](/adding-web-components-to-a-hugo-blog/) — Custom elements in a static site, without turning Hugo into a JavaScript framework.
+{{< resource-topic title="TypeScript" id="typescript" >}}
 
-## Tooling
+[Tuples in TypeScript](/typescript-tuples/)
+: Here's what I mean when I say the order of the things in an array actually matters.
 
-A hodgepodge. The JavaScript community has too many tools. I'll try to make the link say which one you're getting.
+{{< /resource-topic >}}
 
-- [Update npm dependencies](/a-quick-script-to-update-all-of-your-npm-dependencies/) — Read the lockfile diff and decide which upgrades you actually want.
+{{< resource-topic title="Web Components" id="web-components" >}}
+
+[Adding Web Components to a Hugo Blog](/adding-webcomponents-to-a-hugo-blog/)
+: Can a static blog have a code block that does a little more? I tried it on this one.
+
+{{< /resource-topic >}}
+
+{{< resource-topic title="Tooling" id="tooling" >}}
+
+[Update npm dependencies](/a-quick-script-to-update-all-of-your-npm-dependencies/)
+: I like to be able to tell which upgrade caused a problem. This is how I keep a pile of npm updates small enough to review.
+
+{{< /resource-topic >}}

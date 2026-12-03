@@ -1,0 +1,30 @@
+{{ define "main" }}
+  {{ $resource := .Params.resource }}
+  {{ $featured := $resource.featured }}
+  <header class="resource-notebook-cover">
+    <div class="resource-notebook-heading">
+      <div>
+        <h1>{{ .Title }}</h1>
+        <p class="resource-notebook-lead">{{ .RenderString $resource.lead }}</p>
+      </div>
+      <section class="resource-notebook-feature" aria-labelledby="resource-notebook-feature-title">
+        <p class="resource-notebook-feature-label">{{ $featured.label | default "Featured article" }}</p>
+        <h2 id="resource-notebook-feature-title"><a href="{{ $featured.url }}">{{ $featured.title }}</a></h2>
+        <p>{{ .RenderString $featured.note }}</p>
+        {{ with $featured.companion }}
+          <div class="resource-notebook-companion">
+            <a href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .title }}</a>
+            {{ with .note }}<p>{{ $.RenderString . }}</p>{{ end }}
+          </div>
+        {{ end }}
+      </section>
+    </div>
+  </header>
+
+  <div class="resource-notebook-body">
+    <div class="resource-notebook-context">{{ .Summary }}</div>
+    <div class="resource-notebook-topics">{{ .ContentWithoutSummary }}</div>
+  </div>
+
+  {{ partial "social.html" . }}
+{{ end }}

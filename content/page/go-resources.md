@@ -8,26 +8,55 @@ permalink: /go-resources
 author: "Brad Cypert"
 excerpt: ""
 type: page
+layout: resource-notebook
+resource:
+  lead: >-
+    Go is usually what I reach for when I need a server or a command-line tool and I'd like to
+    have it done by Tuesday.
+  featured:
+    title: "How Golang Interfaces Work"
+    url: "/how-golang-interfaces-work/"
+    note: >-
+      What makes a Reuben a sandwich? Believe it or not, this is how I explain Go interfaces.
 ---
 
-Simple, boring, and excellent for servers, CLIs, and gRPC. The language I reach for when I want to ship.
+When I was learning Go, I put off writing tests for my CLI for longer than I care to admit. Then I moved a little bit of code around and the tests were suddenly much easier to write. A lot of my favorite Go discoveries have been about that exciting.
 
-Go doesn't try to impress you. That's the feature. Interfaces are implicit. Goroutines are cheap. The standard library covers more than you think until you've lived in a language that makes you vendor a logging framework before you print a line.
+<!--more-->
 
-I write Go when the job is a server, a CLI, or anything that needs to be done on Tuesday.
+## More on Go
 
-### Language
+{{< resource-topic title="Language" id="language" open=true >}}
 
-- [How Golang Interfaces Work](/how-golang-interfaces-work/) — Implicit implementation, and a Reuben, because sandwiches make better examples than `Fooer`.
-- [Golang: What is a receiver function?](/go-receiver-function/) — Functions that belong to a struct without turning Go into an OOP language.
-- [Go Channels](/go-channels/) — How goroutines talk to each other without sharing memory the hard way.
-- [Go's WaitGroup](/go-waitgroup/) — Waiting for a pile of goroutines to finish, which is half of real concurrent Go.
-- [Log is dead, long live slog](/go-slog/) — Structured logging with `log/slog` once `log` isn't enough.
+[Golang: What is a receiver function?](/go-receiver-function/)
+: Say you tell a counter to go up and it stays right where it was. That's a handy way to see why the receiver matters.
 
-### Networking and tooling
+[Go Channels](/go-channels/)
+: Here's where I'd start if you've got two things running at once and need one to hand a result to the other.
 
-- [gRPC fundamentals with Go](/grpc-fundamentals-with-go/) — Why I reach for gRPC in Go, and what you have to understand before the generated code makes sense.
-- [Testing a Cobra CLI in Go](/testing-a-cobra-cli-in-go/) — Pull the command function out so you can test it like a normal function.
-- [Using Mongo's ObjectIDs with Go-Graphql](/using-mongos-objectids-with-go-graphql/) — A custom scalar so Mongo IDs stop being a serialization headache.
-- [An Introduction to Targeting Web Assembly with Golang](/an-introduction-to-targeting-web-assembly-with-golang/) — Compiling Go to Wasm when the browser is the runtime.
-- [Building a Soil Moisture Sensor in TinyGo with Arduino](/building-a-soil-moisture-sensor-in-tinygo-with-arduino/) — Go on a microcontroller, because not every Go program needs a server.
+[Go's WaitGroup](/go-waitgroup/)
+: Starting several jobs is easy enough. How do you know when the last one is done?
+
+[Log is dead, long live slog](/go-slog/)
+: If you've ever tried to piece together what happened from a wall of log messages, here's what Go gives you to make that easier.
+
+{{< /resource-topic >}}
+
+{{< resource-topic title="Networking and tooling" id="networking-and-tooling" >}}
+
+[gRPC fundamentals with Go](/grpc-fundamentals-with-go/)
+: We order a coffee and see what it takes for two Go services to get it to us.
+
+[Testing a Cobra CLI in Go](/testing-a-cobra-cli-in-go/)
+: The example comes from Deckard, the CLI I was writing while I was still finding reasons to put off testing it.
+
+[Using Mongo's ObjectIDs with Go-Graphql](/using-mongos-objectids-with-go-graphql/)
+: This one started with a book in a database and an ID that was making my API more work than I'd expected.
+
+[An Introduction to Targeting Web Assembly with Golang](/an-introduction-to-targeting-web-assembly-with-golang/)
+: I wanted to see if I could get a bit of Go running in a browser. Here's the little example I ended up with.
+
+[Building a Soil Moisture Sensor in TinyGo with Arduino](/building-a-soil-moisture-sensor-in-tinygo-with-arduino/)
+: I wanted an Arduino to tell me when the soil was dry. Naturally, I tried writing the code in Go.
+
+{{< /resource-topic >}}

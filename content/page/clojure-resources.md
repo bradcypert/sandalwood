@@ -9,40 +9,66 @@ author: "Brad Cypert"
 excerpt: ""
 type: page
 id: 2232
+layout: resource-notebook
+resource:
+  lead: >-
+    I came to Clojure by way of Python, which I'd taught myself because I was convinced you had
+    to know it to work at a startup (I was naive). The first thing I fell for in Clojure was the
+    REPL.
+  featured:
+    title: "Threading (not multi-threading)"
+    url: "/threading-pipelines-in-clojure"
+    note: >-
+      Jenny's user ID is 8675309 (of course it is). Let's make it a little easier to see how we
+      get from that number to her first account.
 ---
 
-Clojure is a Lisp that feels like a scripting language until you notice it's sitting on a very serious runtime. I came to it for the REPL and stayed for multimethods, spec, and the way data stays data.
+I could try a function while I was still writing the thing that called it. The longer I did that, the more I liked seeing how much I could build with maps and a handful of functions.
 
-Threading macros make pipelines readable. `core.async` is what I reach for when I want channels on the JVM. Spec is the honest answer to "what does this map actually contain?"
+<!--more-->
 
-### Core Clojure
+## More on Clojure
 
-- [Threading (not multi-threading)](/threading-pipelines-in-clojure) — `->` and friends. Pipelines instead of nested parens soup.
-- [Multimethods](/mighty-morphing-multimethods) — Runtime polymorphism on a value, with Power Rangers, because I was in a mood.
-- [Macros](/understanding-clojure-macros) — Code that writes code. Useful, easy to overuse, worth understanding anyway.
+{{< resource-topic title="Core Clojure" id="core-clojure" open=true >}}
 
-### Async
+[Multimethods](/mighty-morphing-multimethods)
+: How does a program know which Power Ranger gets the sword? An excellent excuse to talk about multimethods, if you ask me.
 
-Clojure's concurrency story is bigger than this list.
+[Macros](/understanding-clojure-macros)
+: Macros took me a while to get my head around. I start the explanation by taking out the trash (bear with me).
 
-- [In-Depth Introduction to Async in Clojure](/clojure-async) — `core.async` from the ground up.
-- [Working with Futures](/using-futures-in-clojure) — Run work on another thread, deref when you need the answer.
-- [Map vs PMap](/understanding-clojures-map-pmap) — `pmap` looks like a free speedup. It often isn't.
+{{< /resource-topic >}}
 
-### Spec
+{{< resource-topic title="Async" id="async" >}}
 
-I like spec because it describes data without pretending your maps are classes.
+[In-Depth Introduction to Async in Clojure](/clojure-async)
+: I stocked an imaginary warehouse with clothes so we'd have something to pass around while learning async. A banana makes an appearance, too.
 
-- [An Informal Guide to working with Clojure.spec](/an-informal-guide-to-clojure-spec) — Spec as I actually used it, not as a textbook.
+[Working with Futures](/using-futures-in-clojure)
+: Sometimes there's work you can start now and an answer you won't need until later. This is how I think about futures.
 
-### Tooling
+[Map vs PMap](/understanding-clojures-map-pmap)
+: So you tried the parallel version and your code got slower. Yeah, that's a thing.
 
-A repeatable environment beats "it works on my machine" even when the machine is a REPL.
+{{< /resource-topic >}}
 
-- [Setup Clojure Dev environment using Ansible + Vagrant](/provisioning-a-development-environment-for-clojure-web-services-via-ansible-and-vagrant) — A sandboxed Clojure web-service environment you can rebuild.
+{{< resource-topic title="Spec" id="spec" >}}
 
-### Web
+[An Informal Guide to working with Clojure.spec](/an-informal-guide-to-clojure-spec)
+: Ever look at a map in somebody else's code and wonder what on earth is supposed to be in it? That's where I'd start with spec.
 
-Clojure on the web is still just data in, data out. JWTs are the boring part that has to work.
+{{< /resource-topic >}}
 
-- [JSON Web Tokens](/using-json-web-tokens-with-clojure) — Auth headers with Buddy, without turning the app into a framework demo.
+{{< resource-topic title="Development setup" id="tooling" >}}
+
+[Setup Clojure Dev environment using Ansible + Vagrant](/provisioning-a-development-environment-for-clojure-web-services-via-ansible-and-vagrant)
+: I wanted to be able to throw away a development environment and get it back without remembering everything I'd installed on it.
+
+{{< /resource-topic >}}
+
+{{< resource-topic title="Authentication" id="web" >}}
+
+[JSON Web Tokens](/using-json-web-tokens-with-clojure)
+: You sign in and the app remembers you on the next request. What actually happened in between?
+
+{{< /resource-topic >}}

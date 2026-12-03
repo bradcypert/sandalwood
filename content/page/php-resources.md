@@ -9,28 +9,53 @@ author: "Brad Cypert"
 excerpt: ""
 type: page
 id: 2232
+layout: resource-notebook
+resource:
+  lead: >-
+    PHP was one of the first languages I learned. I'd write a little code, refresh the browser,
+    and see what I'd done. I liked that I could follow the whole thing from the request to the
+    page that came back.
+  featured:
+    title: "Add to an Array"
+    url: "/php-add-array"
+    note: >-
+      A deeper look into what happens when adding to an array
 ---
 
-PHP was one of the first programming languages I learned. I appreciate the stateless nature of web development. A request comes in, you handle it, you leave. Laravel made that feel like a real framework. WordPress made it feel like the web.
+I've always liked how quickly you can get something working in PHP. A lot of these posts came out of doing just that, then going back to figure out something I'd glossed over the first time.
 
-Arrow functions landed in 7.4 and I was glad they did. Arrays and file I/O are the first things you have to get right. When I want to learn a web stack, I build something that answers JSON — Laravel, Lumen, or Slim plus Eloquent.
+<!--more-->
 
-### Core PHP
+## More on PHP
 
-- [Arrow Functions](/arrow-functions-in-php-7-4) — Short closures, finally, and why they were worth the wait.
-- [Read from a File](/how-to-read-from-a-file-in-php) — `file` vs `file_get_contents`. Both work. They aren't the same.
-- [Add to an Array](/php-add-array) — Assignment over `array_push`. I still believe that.
+{{< resource-topic title="Core PHP" id="core-php" open=true >}}
 
-### Laravel
+[Arrow Functions](/arrow-functions-in-php-7-4)
+: I liked how much room these saved in a spot where all I wanted was a tiny function.
 
-Laravel is the PHP framework I actually enjoyed. Homestead was how I kept the environment from rotting.
+[Read from a File](/how-to-read-from-a-file-in-php)
+: Seems like a simple question until PHP gives you a couple of ways to answer it. Here's when I'd reach for each.
 
-- [What is Laravel's Homestead?](/what-is-laravels-homestead) — A Vagrant box for Laravel so you aren't installing PHP packages on the host and hoping.
+{{< /resource-topic >}}
 
-### Tutorials
+{{< resource-topic title="Laravel" id="laravel" >}}
 
-Three small HTTP services. Same idea, three different amounts of framework.
+[What is Laravel's Homestead?](/what-is-laravels-homestead)
+: If you've picked up an old Laravel app and found a Homestead file, here's what I'd check when the site refuses to load.
 
-- [Laravel URL shortener](/building-a-simple-url-shortener-in-php-with-laravel) — A full Laravel app, on purpose, for a problem that stays small.
-- [Building a simple API with Lumen](/building-a-simple-api-in-php-using-lumen) — Laravel's microframework with Eloquent already in the box.
-- [Building a simple API with Slim and Eloquent](/building-a-restful-api-in-php-using-slim-eloquent) — Slim for the HTTP layer, Eloquent for the database, because that pairing was nicer than it had any right to be.
+{{< /resource-topic >}}
+
+{{< resource-topic title="Tutorials" id="tutorials" >}}
+
+The Lumen and Slim posts build the same little API, in case you're curious what it's like to do it in each.
+
+[Laravel URL shortener](/building-a-simple-url-shortener-in-php-with-laravel)
+: A URL shortener seemed like a small enough idea that I could build the whole thing while getting a feel for Laravel.
+
+[Building a simple API with Lumen](/building-a-simple-api-in-php-using-lumen)
+: People brought up Lumen after I shared the Slim post, so I took the same little API and built it again.
+
+[Building a simple API with Slim and Eloquent](/building-a-restful-api-in-php-using-slim-eloquent)
+: I was enjoying Slim and Eloquent separately, so I gave them a small API to build together.
+
+{{< /resource-topic >}}
