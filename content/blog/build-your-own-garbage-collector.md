@@ -13,9 +13,7 @@ tags:
   - garbage-collection
   - zig
 description: "How tracing garbage collection works, what makes an object garbage, and how to implement a mark-and-sweep collector in Zig."
-ai_assisted:
-  - "Worked with ChatGPT on the collector, tests, article draft, diagrams, and editorial revisions."
-  - "Generated the cover illustration with ChatGPT."
+ai_assisted: "I used GPT-6.2 to assist in distilling the example implementation, testing it, and producing the initial outline and draft of this article. The accompanying visuals were created with AI assistance."
 ---
 
 I've spent quite a bit of time thinking about memory management while working on Plum. In my [last article on automatic reference counting](https://www.bradcypert.com/arc-is-pretty-freaking-good/), I talked about why I chose ARC for Plum instead of a tracing garbage collector. But I write a lot of Go, too, and I happen to really like not having to think about when to free my allocations in Go.
